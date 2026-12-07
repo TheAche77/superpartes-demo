@@ -118,7 +118,12 @@ def llm(prompt):
     req = urllib.request.Request(url, data=body, headers={"Authorization": "Bearer " + key,
                                  "Content-Type": "application/json", "User-Agent": UA["User-Agent"]})
     with urllib.request.urlopen(req, timeout=90) as r:
-        txt = json.load(r)["choices"][0]["message"]["content"]
+        raw = r.read().decode("utf-8", "replace")
+    try:
+        txt = json.loads(raw)["choices"][0]["message"]["content"]
+    except Exception:
+        print("risposta modello non valida:", raw[:300].replace(key, "***"), file=sys.stderr)
+        raise
     return txt, label
 
 def summary(items, force=False):
@@ -134,6 +139,8 @@ def summary(items, force=False):
     try:
         txt, label = llm(PROMPT + "\n".join(lines))
         m = re.search(r"\{.*\}", txt, re.S)
+        if not m:
+            print("testo modello senza JSON:", txt[:300], file=sys.stderr)
         data = json.loads(m.group(0))
         punti = []
         for p in data.get("punti", [])[:6]:

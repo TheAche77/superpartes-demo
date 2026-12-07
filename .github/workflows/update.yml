@@ -37,11 +37,12 @@ jobs:
           FORCE_SUMMARY: ${{ github.event.inputs.force_summary }}
         run: python scripts/update.py
       - name: Salva dati nel branch
+        continue-on-error: true
         run: |
           git config user.name "superpartes-demo-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A img assets data
-          git diff --cached --quiet || (git commit -m "dati: aggiornamento automatico $(date -u +%FT%TZ)" && git push)
+          git diff --cached --quiet || (git commit -m "dati: aggiornamento automatico $(date -u +%FT%TZ)" && git pull --rebase -X theirs origin gh-pages && git push)
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
