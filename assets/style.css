@@ -434,3 +434,8 @@ main>section:nth-of-type(n+4),footer.site{content-visibility:auto;contain-intrin
 .news{display:block}.news article a{overflow-wrap:break-word}
 main>section:nth-of-type(n+2){content-visibility:auto;contain-intrinsic-size:auto 800px}
 .nstrip,.fxbar,.hello,.mkt{contain:layout}
+footer.site,main>section.green,main>section.hero,main>section[class*="dark"]{content-visibility:visible}
+h2.h3{font-size:1.25rem;margin:0 0 .5em}
+p.updated[data-upd]{min-height:52px}
+@media(min-width:701px){p.updated[data-upd]{min-height:26px}}
+.tabs{min-height:49px}
