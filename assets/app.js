@@ -5,6 +5,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-toggle-lang]');if(b){lang=lang==='it'?'en':'it';localStorage.setItem('sp-lang',lang);H.setAttribute('data-lang',lang);H.lang=lang;render();}
   var m=e.target.closest('.menu-btn');if(m){var u=document.querySelector('.nav ul');u.classList.toggle('open');m.setAttribute('aria-expanded',u.classList.contains('open'));}
 });
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var u=document.querySelector('.nav ul.open'),m=document.querySelector('.menu-btn');if(u){u.classList.remove('open');m.setAttribute('aria-expanded','false');m.focus()}}});
 var T={it:{cat:{all:'Tutte',mercati:'Mercati',economia:'Economia',global:'Mondo',lusso:'Moda & Design',immobiliare:'Immobiliare',firenze:'Firenze & Toscana',istituzioni:'BCE'},upd:'Ultimo aggiornamento',ago:'fa',min:'min',h:'h',now:'ora',sint:'Generata',model:'modello',fxt:'Cambi di riferimento BCE del'},
         en:{cat:{all:'All',mercati:'Markets',economia:'Economy',global:'World',lusso:'Fashion & Design',immobiliare:'Real estate',firenze:'Florence & Tuscany',istituzioni:'ECB'},upd:'Last updated',ago:'ago',min:'min',h:'h',now:'now',sint:'Generated',model:'model',fxt:'ECB reference rates of'}};
 var D={news:null,sum:null,fx:null},filter='all';
@@ -22,8 +23,11 @@ function render(){
   var fx=document.querySelector('.fxbar .wrap');
   if(fx&&D.fx){var r=D.fx.rates;fx.innerHTML='<span>'+t.fxt+' '+esc(D.fx.date)+':</span>'+Object.keys(r).map(function(k){return '<span>EUR/'+k+' <b>'+r[k].toLocaleString(lang==='it'?'it-IT':'en-GB',{maximumFractionDigits:4})+'</b></span>'}).join('')+'<a href="'+D.fx.source_url+'" target="_blank" rel="noopener" style="color:#fff">Fonte: BCE</a>'}
   var tabs=document.querySelector('.tabs');
-  if(tabs){tabs.innerHTML=Object.keys(t.cat).map(function(k){return '<button type="button" data-cat="'+k+'" aria-pressed="'+(k===filter)+'">'+t.cat[k]+'</button>'}).join('');
-    tabs.onclick=function(e){var b=e.target.closest('button');if(b){filter=b.dataset.cat;render()}}}
+  if(tabs){
+    if(tabs.getAttribute('data-l')!==lang){tabs.setAttribute('data-l',lang);
+      tabs.innerHTML=Object.keys(t.cat).map(function(k){return '<button type="button" data-cat="'+k+'" aria-pressed="'+(k===filter)+'">'+t.cat[k]+'</button>'}).join('');
+      tabs.onclick=function(e){var b=e.target.closest('button');if(b){filter=b.dataset.cat;render()}}}
+    else{tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cat===filter))})}}
   var box=document.querySelector('[data-news]');
   if(box&&n){var lim=+box.getAttribute('data-news')||12,list=n.items.filter(function(i){return filter==='all'||i.cat===filter}).slice(0,lim);
     box.innerHTML=list.map(function(i){return '<article><a href="'+esc(i.link)+'" target="_blank" rel="noopener">'+esc(i.t)+'</a><div class="meta">'+esc(i.src)+' · '+(i.time?rome(i.time):'s.d.')+' · '+t.cat[i.cat]+'</div></article>'}).join('')}
@@ -31,10 +35,4 @@ function render(){
   if(s&&D.sum){s.innerHTML='<ol>'+D.sum.punti.map(function(p){return '<li>'+esc(p.testo.replace(/\s*\[[\d,\s]+\]\s*/g,' ').trim())+'<div class="f">'+p.fonti.map(function(f){return '<a href="'+esc(f.link)+'" target="_blank" rel="noopener">'+esc(f.src)+'</a>'}).join(' · ')+'</div></li>'}).join('')+'</ol><p class="f">'+t.sint+': '+rome(D.sum.generated)+' (Europe/Rome) · '+t.model+': '+esc(D.sum.model)+' · '+D.sum.n_titoli+' titoli analizzati</p>'}
 }
 refresh();setInterval(refresh,5*60*1000);setInterval(render,60*1000);
-})();
-(function(){
-if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var els=document.querySelectorAll('main section:not(.hero) .card, main .iblock, main section:not(.hero) h2');
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('reveal');io.observe(el)});
 })();

@@ -185,3 +185,153 @@ html{scroll-behavior:auto}
 .iblock{grid-template-columns:1.1fr .9fr}.idata td:first-child{white-space:nowrap}@media(max-width:860px){.iblock{grid-template-columns:1fr}}
 details.facts{margin-top:14px;border-top:1px solid rgba(0,0,0,.1);padding-top:10px}details.facts summary{cursor:pointer;font-size:.82rem;letter-spacing:.04em;color:var(--green);font-weight:600}details.facts ul{margin:10px 0 0;padding-left:18px;font-size:.88rem;line-height:1.5}details.facts li{margin-bottom:8px}
 .iblock h2.ih{font-size:1.22rem;font-weight:500;letter-spacing:0;line-height:1.25;margin:.4em 0 .6em}
+
+/* ===== design_review.md (07/12 03:3x), blocchi 01-14; 03 adattato: ticker animato mantenuto ===== */
+/* 01 · Tipografia: serif di sistema per i titoli, sans di sistema per testo e interfaccia (Oswald eliminato) */
+:root{
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Charter,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+body{font-family:var(--sans);font-size:1.0625rem;line-height:1.65}
+h1,h2,h3,.osw{font-family:var(--serif);font-weight:400;letter-spacing:-.008em;line-height:1.18}
+h1{font-size:clamp(2.125rem,1.5rem + 2.6vw,3.375rem);line-height:1.12}
+h2{font-size:clamp(1.6rem,1.25rem + 1.5vw,2.25rem)}
+h3{font-size:1.1875rem;font-weight:600;line-height:1.3}
+.hero p.lead{font-size:clamp(1.0625rem,1rem + .5vw,1.25rem);line-height:1.65}
+.kicker,.tag,.btn,.tabs button,.lang,.ticker .live,.sdu dt,.nav ul{font-family:var(--sans)}
+.kicker{font-weight:600;font-size:.75rem;letter-spacing:.16em}
+.kpi,.steps li:before,.sintesi li::marker{font-family:var(--serif)}
+.hero p.osw{font-style:italic;letter-spacing:.005em!important;font-weight:400!important}  /* ha style inline con letter-spacing:.06em */
+
+/* 02 · Hero calmo: foto sopra, titolo su campo verde pieno, niente gradiente */
+.hero{display:block;min-height:0;background:var(--green);color:var(--cream)}
+.hero[style]{min-height:0!important}                 /* arrivare-a-firenze.html ha min-height inline */
+.hero img{position:static;inset:auto;display:block;width:100%;height:clamp(220px,38vw,480px);object-fit:cover;object-position:50% 45%}
+.hero::after{content:none}
+.hero .wrap{padding-top:var(--s-6);padding-bottom:var(--s-6)}
+.hero h1{color:var(--cream)}
+.hero p.lead{color:#dde4e0}
+.hero .kicker{color:#cdd6d1}
+.hero .wrap>p:last-child{font-size:.8125rem!important;opacity:1!important;color:#cdd6d1;margin-top:var(--s-4)}  /* riga crediti foto: inline .72rem + opacity .75 */
+
+/* 03 · Ticker statico: nastro orizzontale a scorrimento manuale, niente marquee */
+.ticker{background:var(--ivory);color:var(--ink);border-bottom:1px solid var(--line);font-size:.875rem;min-height:40px}
+.ticker .live{background:transparent;color:var(--green);border-right:1px solid var(--line);box-shadow:none;font-size:.6875rem;line-height:1;letter-spacing:.16em;padding:0 var(--s-3);gap:var(--s-2)}
+.ticker .live::before{width:6px;height:6px;background:var(--green);animation:none}
+.ticker .track a{color:var(--ink);border-right:1px solid var(--line);scroll-snap-align:start}
+.ticker .track a b{color:var(--grey);text-transform:none;letter-spacing:.01em;font-size:.75rem}
+.fxbar{background:var(--cream);color:var(--grey);border-bottom:1px solid var(--line);font-size:.8125rem;scrollbar-width:none}
+.fxbar::-webkit-scrollbar{display:none}
+.fxbar b{color:var(--ink)}
+.fxbar a{color:var(--green)!important}                /* app.js inietta style="color:#fff" */
+
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none;overflow-x:auto;width:auto;min-width:0}}
+
+/* 04 · Palette: carta, inchiostro, un solo accento (verde del sito attuale) */
+:root{
+  --green:#1A3C34;      /* accento unico (kit.css --e-global-color-accent) */
+  --green2:#24524A;
+  --cream:#EFEEE5;      /* carta (kit.css --e-global-color-6165da1) */
+  --ivory:#F7F6F1;      /* superfici chiare al posto del #FFF netto */
+  --ink:#1A1A1A;
+  --grey:#55584F;       /* testo secondario: 6,2:1 su carta */
+  --line:#D6D3C6;
+}
+section.alt,table,.pill,.idata,.tabs button{background:var(--ivory)}
+.card{background:var(--ivory)}
+.muted{color:var(--grey)}
+.tag.warn,.persona .tag{background:#6F5614}           /* era #8A6D1D: 4,21:1 */
+.tag.todo{background:var(--grey)}                     /* era #6B6B66 */
+.demo-bar{background:var(--cream);color:var(--grey);border-bottom:1px solid var(--line)}
+.demo-bar a{color:var(--green);text-decoration:underline}
+
+/* 05 · Testata e navigazione */
+.demo-bar{font-size:.75rem}
+.nav ul{box-shadow:none;text-transform:none;letter-spacing:.01em;font-size:1rem}
+.nav ul li+li{border-top:1px solid rgba(239,238,229,.14)}
+.nav a[aria-current]{font-weight:600}
+.lang{min-width:44px;min-height:44px;border-radius:0;font-size:.75rem;font-weight:600;letter-spacing:.1em}
+.menu-btn{width:44px;height:44px}
+@media(min-width:861px){
+  .nav ul{font-size:.875rem;gap:var(--s-4)}
+  .nav ul li+li{border-top:0}
+}
+
+/* 06 · Niente ombre, niente movimento decorativo */
+.card,.card:hover,.sintesi,.nav ul,.ticker .live{box-shadow:none}
+.card{border-radius:0;transition:border-color .15s}
+.card:hover{border-color:var(--green)}
+.btn{border-radius:0;transition:background-color .15s,color .15s,border-color .15s}
+.btn:hover{transform:none}
+.reveal,.reveal.is-in{opacity:1;transform:none;transition:none}   /* neutralizza lo scroll-reveal di app.js */
+
+/* 07 · Scala di spaziature */
+:root{--s-1:.25rem;--s-2:.5rem;--s-3:1rem;--s-4:1.5rem;--s-5:2.5rem;--s-6:4rem;--s-7:6rem}
+section{padding:clamp(var(--s-5),6vw,var(--s-7)) 0}
+.grid{gap:var(--s-4)}
+.split{gap:var(--s-5)}
+.card{padding:var(--s-4)}
+.card .src{margin-top:var(--s-3);padding-top:var(--s-2)}
+.kicker{margin-bottom:var(--s-3)}
+
+/* 08 · Home da telefono: sintesi prima, 5 notizie, filtri su una riga */
+.tabs{flex-wrap:nowrap;gap:var(--s-3);margin:var(--s-3) 0 var(--s-4);overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 var(--s-1);border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--grey);font-size:.8125rem;letter-spacing:.06em}
+.tabs button:hover{color:var(--green);border-color:transparent;border-bottom-color:var(--line)}
+.tabs button[aria-pressed=true]{background:none;color:var(--green);border-bottom-color:var(--green);font-weight:600}
+.news article{padding:var(--s-3) var(--s-3) var(--s-3) 0}
+.news article a{font-family:var(--serif);font-weight:500;font-size:1.0625rem}
+.news .meta{font-size:.8125rem;text-transform:none;letter-spacing:0}
+[data-news]{min-height:24rem}[data-sintesi]{min-height:12rem}      /* niente salti di layout all'arrivo dei dati */
+@media(max-width:860px){
+  .tabs{margin-inline:calc(-1*clamp(20px,5vw,40px));padding-inline:clamp(20px,5vw,40px)}
+  .split>aside{order:-1}                                        /* sintesi prima dell'elenco */
+  [data-news="10"] article:nth-child(n+6){display:none}         /* 5 notizie in home da telefono */
+  [data-news]{min-height:0}
+}
+
+/* 09 · Schede: bordo sottile, numerazione discreta */
+.card h3{margin-bottom:var(--s-2)}
+.tag:not(.warn):not(.todo){padding:0 0 var(--s-1);border-radius:0;border-bottom:1px solid var(--green);background:none;color:var(--green);font-size:.75rem;font-weight:600;letter-spacing:.14em;margin-bottom:var(--s-3)}
+.tag.warn,.tag.todo,.persona .tag{border-radius:0}
+.persona .tag{color:var(--cream)}                      /* .persona .tag resta riempito (stato) */
+.card .src{font-size:.8125rem}
+
+/* 10 · «Sintesi del giorno»: scheda chiara con filetto, non più blocco verde pieno */
+.sintesi{background:var(--ivory);color:var(--ink);border:1px solid var(--line);border-top:2px solid var(--green);border-radius:0;padding:var(--s-4)}
+.sintesi .kicker{color:var(--green)}
+.sintesi a,.sintesi .f a{color:var(--green)}
+.sintesi li::marker{color:var(--green)}
+.sintesi .f{opacity:1;color:var(--grey);font-size:.8125rem;margin-top:var(--s-1)}
+.sintesi .muted{color:var(--grey)}
+.sintesi .disclaimer{border:0;border-top:1px solid var(--line);padding:var(--s-3) 0 0;margin-top:var(--s-3);opacity:1;color:var(--grey)}
+
+/* 11 · Fascia numeri (section.green) */
+section.green .grid>div{border-top:1px solid rgba(239,238,229,.35);padding-top:var(--s-3)}
+.kpi{font-weight:400;margin-bottom:var(--s-2)}
+.kpi small{font-family:var(--sans);letter-spacing:.02em}
+section.green .f a{color:var(--cream)}
+
+/* 12 · Footer e note legali */
+footer.site{padding:var(--s-6) 0 var(--s-5);font-size:.9375rem;line-height:1.6}
+footer .cols{gap:var(--s-5)}
+footer.site b{font-size:.75rem;line-height:1.4;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+footer.site a{display:inline-block;padding:var(--s-2) 0}
+footer.site p a{display:inline;padding:0}
+footer.site p{max-width:60ch}
+footer.site .wrap>p{max-width:none;border-top:1px solid rgba(255,255,255,.14);padding-top:var(--s-3);font-size:.8125rem}
+
+/* 13 · Tastiera e tocco */
+.ticker .track:focus-visible{outline-offset:-3px}
+.nav a{min-height:44px;display:flex;align-items:center}
+@media(min-width:861px){.nav a{min-height:0;display:block}}
+
+/* 14 · Griglia, contenitore, misura di riga */
+:root{--max:1120px}
+.wrap{padding-inline:clamp(20px,5vw,40px)}
+main p,main li{max-width:68ch}
+.split{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.figure img{height:auto;aspect-ratio:3/2;border-radius:0}
+.figure figcaption{font-size:.8125rem}
