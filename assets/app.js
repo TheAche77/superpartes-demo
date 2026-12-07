@@ -69,3 +69,22 @@ if(n){var ok=(n.feeds||[]).filter(function(x){return x.ok}).length;h+='<li>Notiz
 if(s)h+='<li>Sintesi / Briefing: <b>'+tm(s.generated)+'</b> · '+e(s.model)+' · '+(s.punti||[]).length+'</li>';
 if(r){h+='<li>Filtro qualità / Quality filter: <b>'+tm(r.generated)+'</b> · scarti / rejected: <b>'+r.n+'</b></li>';(r.scarti||[]).slice(0,8).forEach(function(x){h+='<li class="muted">'+e(x.tipo)+': '+e(x.motivo)+' — '+e(x.t||x.testo||'').slice(0,120)+'</li>'})}
 el.innerHTML=h+'</ul>'})})();
+(function(){var bar=document.querySelector('.mkt');if(!bar)return;var tr=bar.querySelector('.mk-track'),lab=bar.querySelector('[data-mk-lab]'),pb=bar.querySelector('.mk-p');
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function it(){return document.documentElement.getAttribute('data-lang')!=='en'}
+function nf(v,d){return v.toLocaleString(it()?'it-IT':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function spark(a,up){if(!a||a.length<2)return'';var mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),r=mx-mn||1;return '<svg viewBox="0 0 44 18" aria-hidden="true"><polyline fill="none" stroke="'+(up?'#7fd49a':'#ff9b94')+'" stroke-width="1.6" points="'+a.map(function(v,i){return (i*44/(a.length-1)).toFixed(1)+','+(16-(v-mn)/r*14).toFixed(1)}).join(' ')+'"/></svg>'}
+function setP(p){bar.classList.toggle('paused',p);pb.textContent=p?'\u25B6\uFE0E':'\u23F8\uFE0E';pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Riprendi lo scorrimento degli indici':'Metti in pausa lo scorrimento degli indici')}
+pb.addEventListener('click',function(){setP(!bar.classList.contains('paused'))});
+bar.addEventListener('touchstart',function(){setP(true)},{passive:true});
+if(rm){pb.hidden=true}
+fetch('data/markets.json?v='+Math.floor(Date.now()/6e4)).then(function(r){return r.ok?r.json():null}).then(function(d){
+ if(!d||!d.items||!d.items.length)return;var L=d.items.slice();for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}
+ var h=L.map(function(x){var p=x.change_pct,cls=p==null?'mk-na':p>=0?'mk-up':'mk-dn',pill=p==null?(it()?'var. n.d.':'chg n/a'):(p>=0?'+':'−')+nf(Math.abs(p),2)+'%';
+  return '<a class="mk-i" href="'+e(x.source_url)+'" target="_blank" rel="noopener" title="'+e(x.name)+(x.stale?' (dato precedente)':'')+'"><b>'+e(x.name)+'</b><span class="mk-v">'+nf(x.value,2)+'</span><span class="mk-pill '+cls+'">'+pill+'</span>'+spark(x.spark,p==null||p>=0)+'</a>'}).join('');
+ tr.innerHTML=rm?h:h+h;tr.style.setProperty('--mkdur',Math.max(40,Math.min(60,L.length*4.5))+'s');
+ if(rm)tr.querySelectorAll('a').forEach(function(a,i){});else tr.querySelectorAll('a').forEach(function(a,i){if(i>=L.length){a.setAttribute('tabindex','-1');a.setAttribute('aria-hidden','true')}});
+ var u=new Date(d.updated).toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'});
+ lab.textContent=(it()?'Dati ritardati · Yahoo Finance · agg. ':'Delayed · Yahoo Finance · upd. ')+u;bar.hidden=false}).catch(function(){});
+})();

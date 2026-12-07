@@ -6,6 +6,7 @@ import json, os, re, sys, time, html, urllib.request, email.utils, datetime as d
 import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sp_filter
+import markets
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -183,6 +184,10 @@ def main():
                   open(os.path.join(DATA, "weather.json"), "w"), ensure_ascii=False)
     except Exception as e:
         print("meteo non aggiornato:", e, file=sys.stderr)
+    try:
+        print("mercati:", markets.update(os.path.join(DATA, "markets.json")))
+    except Exception as e:
+        print("mercati non aggiornati:", e, file=sys.stderr)
     sp_filter.write_rejects(DATA, rejects)
     print(f"ok {now} items={len(items)} feeds_ok={sum(1 for s in status if s['ok'])}/{len(status)}")
 
