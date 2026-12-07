@@ -19,7 +19,7 @@ var WMO={0:['sereno','clear'],1:['quasi sereno','mostly clear'],2:['poco nuvolos
 var guest=(function(){var v=null;try{var q=new URLSearchParams(location.search).get('ospite');if(q!==null){v=q.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' ]/g,'').replace(/\s+/g,' ').trim().slice(0,30);if(v)sessionStorage.setItem('sp_ospite',v);else sessionStorage.removeItem('sp_ospite')}else v=sessionStorage.getItem('sp_ospite')}catch(e){}return v||''})();
 function hello(t){var g=document.querySelector('[data-greet]');if(!g)return;var it=lang==='it';
   var h=+new Date().toLocaleString('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',hour12:false});
-  var w=h>=5&&h<13?(it?'Buongiorno':'Good morning'):h>=13&&h<18?(it?'Buon pomeriggio':'Good afternoon'):(it?'Buonasera':'Good evening');
+  var w=h>=4&&h<13?(it?'Buongiorno':'Good morning'):h>=13&&h<18?(it?'Buon pomeriggio':'Good afternoon'):(it?'Buonasera':'Good evening');
   g.textContent=w+(guest?' '+guest:'');
   var d=document.querySelector('[data-today]');if(d){var s=new Date().toLocaleDateString(it?'it-IT':'en-GB',{timeZone:'Europe/Rome',weekday:'long',day:'numeric',month:'long',year:'numeric'});d.textContent=(it?'Oggi è ':'Today is ')+s}
   var m=document.querySelector('[data-meteo]'),ms=document.querySelector('[data-meteo-sub]');
@@ -28,14 +28,21 @@ function hello(t){var g=document.querySelector('[data-greet]');if(!g)return;var 
   var u=document.querySelector('[data-usd]'),us=document.querySelector('[data-usd-sub]');
   if(u&&D.fx&&D.fx.rates){u.textContent=D.fx.rates.USD.toLocaleString(it?'it-IT':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:4})+' $';us.textContent=(it?'dollari USA · cambio BCE del ':'US dollars · ECB rate of ')+new Date(D.fx.date+'T12:00:00Z').toLocaleDateString(it?'it-IT':'en-GB',{day:'numeric',month:'long'})}
 }
+var NS={i:0,paused:false,timer:null,bound:false};
+function strip(){var box=document.querySelector('.nstrip');if(!box||!D.news||!D.news.items.length)return;var it=document.querySelector('.ns-item'),L=D.news.items.slice(0,15);NS.i=(NS.i+L.length)%L.length;var x=L[NS.i];
+  it.innerHTML='<a href="'+esc(x.link)+'" target="_blank" rel="noopener"><span class="ns-meta">'+esc(x.src.split(' · ')[0])+' · '+rel(x.time)+' · '+(NS.i+1)+'/'+L.length+'</span><span class="ns-t">'+esc(x.t)+'</span></a>';
+  if(!NS.bound){NS.bound=true;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)NS.paused=true;
+    var pb=box.querySelector('[data-ns="pause"]');function setP(p){NS.paused=p;pb.textContent=p?'\u25B6\uFE0E':'\u23F8\uFE0E';pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Riprendi lo scorrimento':'Metti in pausa')}setP(NS.paused);
+    box.addEventListener('click',function(e){var b=e.target.closest('[data-ns]');if(!b)return;var a=b.getAttribute('data-ns');if(a==='pause'){setP(!NS.paused);return}NS.i+=a==='next'?1:-1;strip()});
+    ['touchstart','focusin'].forEach(function(ev){box.addEventListener(ev,function(){setP(true)},{passive:true})});
+    NS.timer=setInterval(function(){if(!NS.paused&&!document.hidden){NS.i++;strip()}},8000)}}
 function render(){
   var t=T[lang],n=D.news;
   document.querySelectorAll('[data-upd]').forEach(function(el){if(n)el.innerHTML=t.upd+': <b>'+rome(n.updated)+'</b> ('+rel(n.updated)+') · Europe/Rome'});
-  var tr=document.querySelector('.ticker .track');
-  if(tr&&n){var items=n.items.slice(0,30),h=items.map(function(i){return '<a href="'+esc(i.link)+'" target="_blank" rel="noopener"><b>'+esc(i.src.split(' · ')[0])+' · '+rel(i.time)+'</b>'+esc(i.t)+'</a>'}).join('');tr.innerHTML=h+h;tr.style.setProperty('--dur',Math.max(90,items.length*7)+'s')}
+  strip();
   hello(t);
   var fx=document.querySelector('.fxbar .wrap');
-  if(fx&&D.fx){var r=D.fx.rates;fx.innerHTML='<span>'+t.fxt+' '+esc(D.fx.date)+':</span>'+Object.keys(r).map(function(k){return '<span>EUR/'+k+' <b>'+r[k].toLocaleString(lang==='it'?'it-IT':'en-GB',{maximumFractionDigits:4})+'</b></span>'}).join('')+'<a href="'+D.fx.source_url+'" target="_blank" rel="noopener" style="color:#fff">Fonte: BCE</a>'}
+  if(fx&&D.fx){var r=D.fx.rates,it=lang==='it';fx.innerHTML='<p class="fx-h">'+(it?'Cambi di riferimento BCE del ':'ECB reference rates of ')+esc(new Date(D.fx.date+'T12:00:00Z').toLocaleDateString(it?'it-IT':'en-GB',{day:'numeric',month:'long'}))+' · <a href="'+esc(D.fx.source_url||'https://www.ecb.europa.eu/')+'" target="_blank" rel="noopener">'+(it?'Fonte: BCE':'Source: ECB')+'</a></p><div class="fx-g">'+['USD','GBP','CHF','JPY'].filter(function(k){return r[k]}).map(function(k){return '<span>1 € = <b>'+r[k].toLocaleString(it?'it-IT':'en-GB',{maximumFractionDigits:4})+'</b> '+k+'</span>'}).join('')+'</div>'}
   var tabs=document.querySelector('.tabs');
   if(tabs){
     if(tabs.getAttribute('data-l')!==lang){tabs.setAttribute('data-l',lang);
