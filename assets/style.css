@@ -417,3 +417,15 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:1.1em 0}
 .cta-official .btn{background:var(--cream);color:var(--green)}
 .cta-official .btn.ghost{background:transparent;color:var(--cream);border-color:rgba(239,238,229,.85)}
+
+/* home hero only: more space for Ponte Vecchio; text stays on the green field, not over the photo */
+.hero:has([data-greet]){display:block;min-height:0;background:var(--green)}
+.hero:has([data-greet])::after{content:none}
+.hero:has([data-greet]) img{
+  position:static;inset:auto;display:block;width:100%;
+  height:54svh;min-height:50svh;max-height:640px;
+  object-fit:cover;object-position:center 58%;
+}
+@media(min-width:861px){
+  .hero:has([data-greet]) img{height:64vh;min-height:56vh;max-height:820px;object-position:center 52%}
+}
