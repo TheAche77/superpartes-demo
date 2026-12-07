@@ -32,3 +32,9 @@ function render(){
 }
 refresh();setInterval(refresh,5*60*1000);setInterval(render,60*1000);
 })();
+(function(){
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('main section:not(.hero) .card, main .iblock, main section:not(.hero) h2');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)return;el.classList.add('reveal');io.observe(el)});
+})();
