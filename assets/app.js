@@ -1,3 +1,5 @@
+var ICO_PAUSE='<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><rect x="3" y="2" width="3.2" height="12"/><rect x="9.8" y="2" width="3.2" height="12"/></svg>';
+var ICO_PLAY='<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
 (function(){
 var H=document.documentElement;
 var lang=localStorage.getItem('sp-lang')||'it';H.setAttribute('data-lang',lang);H.lang=lang;
@@ -22,27 +24,49 @@ function hello(t){var g=document.querySelector('[data-greet]');if(!g)return;var 
   var w=h>=4&&h<13?(it?'Buongiorno':'Good morning'):h>=13&&h<18?(it?'Buon pomeriggio':'Good afternoon'):(it?'Buonasera':'Good evening');
   g.textContent=w+(guest?' '+guest:'');
   var d=document.querySelector('[data-today]');if(d){var s=new Date().toLocaleDateString(it?'it-IT':'en-GB',{timeZone:'Europe/Rome',weekday:'long',day:'numeric',month:'long',year:'numeric'});d.textContent=(it?'Oggi è ':'Today is ')+s}
-  var m=document.querySelector('[data-meteo]'),ms=document.querySelector('[data-meteo-sub]');
-  if(m&&D.w&&D.w.current){var c=D.w.current,dy=D.w.daily||{},k=WMO[(dy.weather_code||[])[0]]||WMO[c.weather_code]||['',''];m.textContent=Math.round(c.temperature_2m)+' °C';
-    ms.textContent=(it?k[0]:k[1])+(dy.temperature_2m_max?(it?' · min ':' · low ')+Math.round(dy.temperature_2m_min[0])+'°, max '+Math.round(dy.temperature_2m_max[0])+'°':'')}
-  var u=document.querySelector('[data-usd]'),us=document.querySelector('[data-usd-sub]');
-  if(u&&D.fx&&D.fx.rates){u.textContent=D.fx.rates.USD.toLocaleString(it?'it-IT':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:4})+' $';us.textContent=(it?'dollari USA · cambio BCE del ':'US dollars · ECB rate of ')+new Date(D.fx.date+'T12:00:00Z').toLocaleDateString(it?'it-IT':'en-GB',{day:'numeric',month:'long'})}
+  var m=document.querySelector('[data-meteo]');
+  if(m&&D.w&&D.w.current){var c=D.w.current,k=WMO[c.weather_code]||['',''];
+    m.textContent=Math.round(c.temperature_2m)+' °C, '+(it?k[0]:k[1])}
+  var u=document.querySelector('[data-usd]');
+  if(u&&D.fx&&D.fx.rates&&D.fx.rates.USD){u.textContent=D.fx.rates.USD.toLocaleString(it?'it-IT':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:4})+' $'}
 }
-var NS={i:0,paused:false,timer:null,bound:false};
-function strip(){var box=document.querySelector('.nstrip');if(!box||!D.news||!D.news.items.length)return;var it=document.querySelector('.ns-item'),L=D.news.items.slice(0,15);NS.i=(NS.i+L.length)%L.length;var x=L[NS.i];
-  it.innerHTML='<a href="'+esc(x.link)+'" target="_blank" rel="noopener"><span class="ns-meta">'+esc(x.src.split(' · ')[0])+' · '+rel(x.time)+' · '+(NS.i+1)+'/'+L.length+'</span><span class="ns-t">'+esc(x.t)+'</span></a>';
-  if(!NS.bound){NS.bound=true;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)NS.paused=true;
-    var pb=box.querySelector('[data-ns="pause"]');function setP(p){NS.paused=p;pb.textContent=p?'\u25B6\uFE0E':'\u23F8\uFE0E';pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Riprendi lo scorrimento':'Metti in pausa')}setP(NS.paused);
-    box.addEventListener('click',function(e){var b=e.target.closest('[data-ns]');if(!b)return;var a=b.getAttribute('data-ns');if(a==='pause'){setP(!NS.paused);return}NS.i+=a==='next'?1:-1;strip()});
-    ['touchstart','focusin'].forEach(function(ev){box.addEventListener(ev,function(){setP(true)},{passive:true})});
-    NS.timer=setInterval(function(){if(!NS.paused&&!document.hidden){NS.i++;strip()}},8000)}}
+var TS={bound:false};
+function ticker(){
+  var box=document.querySelector('.tstrip'),tr=document.querySelector('.t-track');
+  if(!box||!tr)return;
+  var it=lang==='it', parts=[];
+  if(D.news&&D.news.items&&D.news.items.length){
+    D.news.items.slice(0,15).forEach(function(x){
+      parts.push('<a class="t-n" href="'+esc(x.link)+'" target="_blank" rel="noopener"><span class="t-meta">'+esc(x.src.split(' · ')[0])+' · '+rel(x.time)+'</span> '+esc(x.t)+'</a>');
+    });
+  }
+  if(D.fx&&D.fx.rates){
+    var r=D.fx.rates, dt=new Date(D.fx.date+'T12:00:00Z').toLocaleDateString(it?'it-IT':'en-GB',{day:'numeric',month:'long'});
+    var rates=['USD','GBP','CHF','JPY'].filter(function(k){return r[k]}).map(function(k){return '1 € = '+r[k].toLocaleString(it?'it-IT':'en-GB',{maximumFractionDigits:4})+' '+k}).join(' · ');
+    var bce=D.fx.source_url||'https://www.ecb.europa.eu/';
+    parts.push('<span class="t-fx">'+(it?'Cambi BCE del ':'ECB rates of ')+esc(dt)+' · '+rates+' · <a href="'+esc(bce)+'" target="_blank" rel="noopener">'+(it?'Fonte: BCE':'Source: ECB')+'</a></span>');
+  }
+  if(!parts.length)return;
+  var html=parts.join('<span class="t-dot" aria-hidden="true"> · </span>');
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tr.innerHTML=rm?html:html+html;
+  tr.style.setProperty('--tdur', Math.max(50, Math.min(80, parts.length*5))+'s');
+  if(!rm){var n=tr.querySelectorAll('a, .t-fx'); n.forEach(function(el,i){if(i>=parts.length){el.setAttribute('aria-hidden','true'); if(el.tagName==='A')el.setAttribute('tabindex','-1')}})}
+  if(!TS.bound){TS.bound=true;
+    var pb=box.querySelector('.t-p'), held=false;
+    function setP(p){box.classList.toggle('paused',p);pb.innerHTML=p?ICO_PLAY:ICO_PAUSE;pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Riprendi lo scorrimento':'Metti in pausa lo scorrimento')}
+    if(rm){setP(true);pb.hidden=true}else setP(false);
+    pb.addEventListener('click',function(){held=!held;setP(held)});
+    box.addEventListener('mouseenter',function(){if(!rm)setP(true)});
+    box.addEventListener('mouseleave',function(){if(!rm&&!held)setP(false)});
+    box.addEventListener('touchstart',function(){setP(true)},{passive:true});
+  }
+}
 function render(){
   var t=T[lang],n=D.news;
   document.querySelectorAll('[data-upd]').forEach(function(el){if(n)el.innerHTML=t.upd+': <b>'+rome(n.updated)+'</b> ('+rel(n.updated)+') · Europe/Rome'});
-  strip();
+  ticker();
   hello(t);
-  var fx=document.querySelector('.fxbar .wrap');
-  if(fx&&D.fx){var r=D.fx.rates,it=lang==='it';fx.innerHTML='<p class="fx-h">'+(it?'Cambi di riferimento BCE del ':'ECB reference rates of ')+esc(new Date(D.fx.date+'T12:00:00Z').toLocaleDateString(it?'it-IT':'en-GB',{day:'numeric',month:'long'}))+' · <a href="'+esc(D.fx.source_url||'https://www.ecb.europa.eu/')+'" target="_blank" rel="noopener">'+(it?'Fonte: BCE':'Source: ECB')+'</a></p><div class="fx-g">'+['USD','GBP','CHF','JPY'].filter(function(k){return r[k]}).map(function(k){return '<span>1 € = <b>'+r[k].toLocaleString(it?'it-IT':'en-GB',{maximumFractionDigits:4})+'</b> '+k+'</span>'}).join('')+'</div>'}
   var tabs=document.querySelector('.tabs');
   if(tabs){
     if(tabs.getAttribute('data-l')!==lang){tabs.setAttribute('data-l',lang);
@@ -75,16 +99,19 @@ function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'
 function it(){return document.documentElement.getAttribute('data-lang')!=='en'}
 function nf(v,d){return v.toLocaleString(it()?'it-IT':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})}
 function spark(a,up){if(!a||a.length<2)return'';var mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),r=mx-mn||1;return '<svg viewBox="0 0 44 18" aria-hidden="true"><polyline fill="none" stroke="'+(up?'#7fd49a':'#ff9b94')+'" stroke-width="1.6" points="'+a.map(function(v,i){return (i*44/(a.length-1)).toFixed(1)+','+(16-(v-mn)/r*14).toFixed(1)}).join(' ')+'"/></svg>'}
-function setP(p){bar.classList.toggle('paused',p);pb.textContent=p?'\u25B6\uFE0E':'\u23F8\uFE0E';pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Riprendi lo scorrimento degli indici':'Metti in pausa lo scorrimento degli indici')}
-pb.addEventListener('click',function(){setP(!bar.classList.contains('paused'))});
+function setP(p){bar.classList.toggle('paused',p);pb.innerHTML=p?ICO_PLAY:ICO_PAUSE;pb.setAttribute('aria-pressed',String(p));pb.setAttribute('aria-label',p?'Riprendi lo scorrimento degli indici':'Metti in pausa lo scorrimento degli indici')}
+var held=false;
+pb.addEventListener('click',function(){held=!held;setP(held)});
+bar.addEventListener('mouseenter',function(){if(!rm)setP(true)});
+bar.addEventListener('mouseleave',function(){if(!rm&&!held)setP(false)});
 bar.addEventListener('touchstart',function(){setP(true)},{passive:true});
 if(rm){pb.hidden=true}
 (function(go){if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)})})(function(){fetch('data/markets.json?v='+Math.floor(Date.now()/6e4)).then(function(r){return r.ok?r.json():null}).then(function(d){
  if(!d||!d.items||!d.items.length)return;var L=d.items.slice();for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}
  var h=L.map(function(x){var p=x.change_pct,cls=p==null?'mk-na':p>=0?'mk-up':'mk-dn',pill=p==null?(it()?'var. n.d.':'chg n/a'):(p>=0?'+':'−')+nf(Math.abs(p),2)+'%';
-  return '<a class="mk-i" href="'+e(x.source_url)+'" target="_blank" rel="noopener" title="'+e(x.name)+(x.stale?' (dato precedente)':'')+'"><b>'+e(x.name)+'</b><span class="mk-v">'+nf(x.value,2)+'</span><span class="mk-pill '+cls+'">'+pill+'</span>'+spark(x.spark,p==null||p>=0)+'</a>'}).join('');
+  return '<a class="mk-i" href="'+e(x.source_url)+'" target="_blank" rel="noopener" title="'+e(x.name)+(x.stale?' (dato precedente)':'')+'"><b>'+e(x.name)+'</b><span class="mk-v">'+nf(x.value,2)+'</span><span class="mk-pill '+cls+'">'+pill+'</span></a>'}).join('');
  tr.innerHTML=rm?h:h+h;tr.style.setProperty('--mkdur',Math.max(40,Math.min(60,L.length*4.5))+'s');
  if(rm)tr.querySelectorAll('a').forEach(function(a,i){});else tr.querySelectorAll('a').forEach(function(a,i){if(i>=L.length){a.setAttribute('tabindex','-1');a.setAttribute('aria-hidden','true')}});
  var u=new Date(d.updated).toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'});
- lab.textContent=(it()?'Dati ritardati · Yahoo Finance · agg. ':'Delayed · Yahoo Finance · upd. ')+u;bar.hidden=false}).catch(function(){})});
+ lab.textContent=(it()?'Dati ritardati · Yahoo Finance · agg. ':'Delayed data · Yahoo Finance · upd. ')+u+(it()?' · Solo informativo, non è consulenza finanziaria':' · For information only, not financial advice');bar.hidden=false}).catch(function(){})});
 })();

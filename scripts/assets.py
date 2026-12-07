@@ -25,6 +25,21 @@ if not os.path.exists(f"{A}/favicon.png"):
     im = Image.open(io.BytesIO(get("https://www.superpartesmfo.com/wp-content/uploads/2025/08/superpartes-logo-favicon.png"))); im.thumbnail((64, 64)); im.save(f"{A}/favicon.png")
 if not os.path.exists(f"{A}/oswald-var.woff2"):
     open(f"{A}/oswald-var.woff2", "wb").write(get("https://fonts.gstatic.com/s/oswald/v57/TK3iWkUHHAIjg752GT8G.woff2"))
+
+FONTS=f"{A}/fonts"; os.makedirs(FONTS, exist_ok=True)
+# OFL: Cormorant Garamond, Source Sans 3 (latin). Browser-like UA: gstatic may otherwise return a different file.
+_fua=dict(UA); _fua["User-Agent"]="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+def getfont(u):
+    return urllib.request.urlopen(urllib.request.Request(u, headers=_fua), timeout=60).read()
+FONT_FILES={
+    "cormorant-garamond-600-normal-latin.woff2":"https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+    "cormorant-garamond-500-italic-latin.woff2":"https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd5wDD-iNM8A_6pUKz9.woff2",
+    "source-sans-3-400-normal-latin.woff2":"https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2",
+}
+for name,url in FONT_FILES.items():
+    dest=f"{FONTS}/{name}"
+    if not os.path.exists(dest):
+        open(dest,"wb").write(getfont(url))
 og = f"{A}/og-superpartes.jpg"
 if not os.path.exists(og):
     im = Image.open(f"{ROOT}/img/ponte-vecchio-tramonto-1600.webp").convert("RGB")
