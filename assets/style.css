@@ -361,3 +361,5 @@ p,li,dd,td{color:#141414}
 .btn.big{min-height:56px;font-size:1.05rem;padding:12px 20px;background:#fff;color:#10231f;border:2px solid #fff;text-transform:none;letter-spacing:0}
 .btn.big.ghost{background:transparent;color:#fff}
 @media(max-width:420px){.hello-row{grid-template-columns:1fr}.hbox{min-height:0}.cta-row .btn{width:100%}}
+section.green p,section.green li,footer.site p,footer.site li,footer.site td{color:#f1efe6}
+footer.site .muted,footer.site p.muted,footer.site [style*="color:#9d9b90"],footer.site [style*="color:#8f8d83"],section.green .muted,.cta-official .note{color:#e4e1d4!important}
