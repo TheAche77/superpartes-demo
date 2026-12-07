@@ -429,3 +429,4 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 @media(min-width:861px){
   .hero:has([data-greet]) img{height:64vh;min-height:56vh;max-height:820px;object-position:center 52%}
 }
+.page-note{max-width:68ch;margin:0 auto 2.5rem;padding-inline:clamp(20px,5vw,40px);font-size:.9rem;line-height:1.7;color:var(--grey)}
