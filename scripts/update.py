@@ -4,6 +4,8 @@ Solo fonti pubbliche (RSS ufficiali, BCE). Nessuna chiave nel repository:
 la sintesi usa un modello gratuito (Pollinations.ai anonimo in Actions, Groq sul box)."""
 import json, os, re, sys, time, html, urllib.request, email.utils, datetime as dt
 import xml.etree.ElementTree as ET
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sp_filter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -158,6 +160,8 @@ def summary(items, force=False):
 def main():
     os.makedirs(DATA, exist_ok=True)
     items, status = news()
+    rejects = []
+    items = sp_filter.filter_items(items, rejects)
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     if len(items) >= 10:
         json.dump({"updated": now, "items": items, "feeds": status}, open(os.path.join(DATA, "news.json"), "w"), ensure_ascii=False)
@@ -166,7 +170,11 @@ def main():
     except Exception as e:
         print("fx non aggiornato:", e, file=sys.stderr)
     s = summary(items, force=("--force-summary" in sys.argv or os.environ.get("FORCE_SUMMARY") == "true"))
+    fresh = s is not None and s.get("filtro") is None
+    if fresh:
+        s = sp_filter.filter_summary(s, rejects)
     if s: json.dump(s, open(os.path.join(DATA, "summary.json"), "w"), ensure_ascii=False)
+    sp_filter.write_rejects(DATA, rejects)
     print(f"ok {now} items={len(items)} feeds_ok={sum(1 for s in status if s['ok'])}/{len(status)}")
 
 if __name__ == "__main__":

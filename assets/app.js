@@ -5,8 +5,8 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-toggle-lang]');if(b){lang=lang==='it'?'en':'it';localStorage.setItem('sp-lang',lang);H.setAttribute('data-lang',lang);H.lang=lang;render();}
   var m=e.target.closest('.menu-btn');if(m){var u=document.querySelector('.nav ul');u.classList.toggle('open');m.setAttribute('aria-expanded',u.classList.contains('open'));}
 });
-var T={it:{cat:{all:'Tutte',mercati:'Mercati',economia:'Economia',global:'Mondo',lusso:'Lusso & Moda',immobiliare:'Immobiliare',firenze:'Firenze & Toscana',istituzioni:'BCE'},upd:'Ultimo aggiornamento',ago:'fa',min:'min',h:'h',now:'ora',sint:'Generata',model:'modello',fxt:'Cambi di riferimento BCE del'},
-        en:{cat:{all:'All',mercati:'Markets',economia:'Economy',global:'World',lusso:'Luxury & Fashion',immobiliare:'Real estate',firenze:'Florence & Tuscany',istituzioni:'ECB'},upd:'Last updated',ago:'ago',min:'min',h:'h',now:'now',sint:'Generated',model:'model',fxt:'ECB reference rates of'}};
+var T={it:{cat:{all:'Tutte',mercati:'Mercati',economia:'Economia',global:'Mondo',lusso:'Moda & Design',immobiliare:'Immobiliare',firenze:'Firenze & Toscana',istituzioni:'BCE'},upd:'Ultimo aggiornamento',ago:'fa',min:'min',h:'h',now:'ora',sint:'Generata',model:'modello',fxt:'Cambi di riferimento BCE del'},
+        en:{cat:{all:'All',mercati:'Markets',economia:'Economy',global:'World',lusso:'Fashion & Design',immobiliare:'Real estate',firenze:'Florence & Tuscany',istituzioni:'ECB'},upd:'Last updated',ago:'ago',min:'min',h:'h',now:'now',sint:'Generated',model:'model',fxt:'ECB reference rates of'}};
 var D={news:null,sum:null,fx:null},filter='all';
 function rome(iso,opt){try{return new Date(iso).toLocaleString(lang==='it'?'it-IT':'en-GB',Object.assign({timeZone:'Europe/Rome'},opt||{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))}catch(e){return iso}}
 function rel(iso){if(!iso)return'';var m=Math.round((Date.now()-new Date(iso))/60000),t=T[lang];if(m<1)return t.now;if(m<60)return m+' '+t.min+' '+t.ago;if(m<48*60)return Math.round(m/60)+' '+t.h+' '+t.ago;return rome(iso,{day:'2-digit',month:'short'})}
