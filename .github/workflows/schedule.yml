@@ -1,0 +1,19 @@
+# Il branch predefinito è "main": GitHub esegue i trigger "schedule" solo da qui.
+# Questo workflow non costruisce nulla: ogni 30 minuti avvia il workflow
+# "update.yml" sul branch gh-pages (notizie, cambi, meteo, sintesi, deploy Pages).
+name: SP schedule (trigger gh-pages update)
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Avvia update.yml su gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update.yml --repo "${{ github.repository }}" --ref gh-pages
