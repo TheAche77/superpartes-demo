@@ -25,4 +25,11 @@ if not os.path.exists(f"{A}/favicon.png"):
     im = Image.open(io.BytesIO(get("https://www.superpartesmfo.com/wp-content/uploads/2025/08/superpartes-logo-favicon.png"))); im.thumbnail((64, 64)); im.save(f"{A}/favicon.png")
 if not os.path.exists(f"{A}/oswald-var.woff2"):
     open(f"{A}/oswald-var.woff2", "wb").write(get("https://fonts.gstatic.com/s/oswald/v57/TK3iWkUHHAIjg752GT8G.woff2"))
+og = f"{A}/og-superpartes.jpg"
+if not os.path.exists(og):
+    im = Image.open(f"{ROOT}/img/ponte-vecchio-tramonto-1600.webp").convert("RGB")
+    W, H = 1200, 630; r = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+    l, t = (im.width - W) // 2, (im.height - H) // 2
+    im.crop((l, t, l + W, t + H)).save(og, "JPEG", quality=82, optimize=True, progressive=True)
 print("assets ok")
