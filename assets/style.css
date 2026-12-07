@@ -182,3 +182,4 @@ html{scroll-behavior:auto}
 .idata .kpi{font-size:2.2rem}.idata table{font-size:.85rem}
 .persona .tag{background:#8a6d1d}
 .idata .src{margin-bottom:18px}.idata .src:last-child{margin-bottom:0}
+.iblock{grid-template-columns:1.1fr .9fr}.idata td:first-child{white-space:nowrap}@media(max-width:860px){.iblock{grid-template-columns:1fr}}
