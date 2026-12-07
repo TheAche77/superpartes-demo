@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+import urllib.parse
+"""Rigenera le immagini binarie (non versionabili via API testuale): foto Wikimedia Commons in WebP,
+loghi Superpartes dal sito pubblico, font Oswald (OFL). Salta i file già presenti."""
+import io, json, os, time, urllib.request
+from PIL import Image
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UA = {"User-Agent": "SuperpartesDemoBot/1.0 (pitch demo; ache77ops@gmail.com)"}
+def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+cr = json.load(open(f"{ROOT}/img/credits.json"))
+for c in cr:
+    if os.path.exists(f"{ROOT}/img/{c['slug']}-800.webp"): continue
+    q = "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=1600&titles=" + urllib.parse.quote(c["title"])
+    p = next(iter(json.loads(get(q))["query"]["pages"].values()))
+    im = Image.open(io.BytesIO(get(p["imageinfo"][0]["thumburl"]))).convert("RGB")
+    for w in (1600, 800):
+        r = im.copy(); r.thumbnail((w, w * 2)); r.save(f"{ROOT}/img/{c['slug']}-{w}.webp", "WEBP", quality=72, method=6)
+    time.sleep(1)
+A = f"{ROOT}/assets"
+logos = {"logo-superpartes-light": "2025/08/logo-superpartes-light.png", "superpartes-logo": "2025/08/superpartes-logo.png"}
+for name, path in logos.items():
+    if not os.path.exists(f"{A}/{name}.webp"):
+        Image.open(io.BytesIO(get("https://www.superpartesmfo.com/wp-content/uploads/" + path))).save(f"{A}/{name}.webp", "WEBP", lossless=True)
+if not os.path.exists(f"{A}/favicon.png"):
+    im = Image.open(io.BytesIO(get("https://www.superpartesmfo.com/wp-content/uploads/2025/08/superpartes-logo-favicon.png"))); im.thumbnail((64, 64)); im.save(f"{A}/favicon.png")
+if not os.path.exists(f"{A}/oswald-var.woff2"):
+    open(f"{A}/oswald-var.woff2", "wb").write(get("https://fonts.gstatic.com/s/oswald/v57/TK3iWkUHHAIjg752GT8G.woff2"))
+print("assets ok")
