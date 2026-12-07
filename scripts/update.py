@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Aggiorna data/news.json, data/fx.json e (ogni 2 ore) data/summary.json.
 Solo fonti pubbliche (RSS ufficiali, BCE). Nessuna chiave nel repository:
-la sintesi usa GitHub Models con il GITHUB_TOKEN effimero di Actions."""
+la sintesi usa un modello gratuito (Pollinations.ai anonimo in Actions, Groq sul box)."""
 import json, os, re, sys, time, html, urllib.request, email.utils, datetime as dt
 import xml.etree.ElementTree as ET
 
@@ -104,25 +104,25 @@ TITOLI:
 """
 
 def llm(prompt):
-    tok = os.environ.get("GITHUB_TOKEN")
-    if tok:
-        url, model, key = "https://models.github.ai/inference/chat/completions", "openai/gpt-4o-mini", tok
-        label = "GitHub Models · gpt-4o-mini (piano gratuito)"
-    elif os.environ.get("GROQ_API_KEY"):
+    # Sul box: Groq (chiave solo in variabile d'ambiente locale). In GitHub Actions: Pollinations.ai,
+    # servizio gratuito anonimo, nessuna chiave. Solo titoli pubblici vengono inviati.
+    if os.environ.get("GROQ_API_KEY"):
         url, model, key = "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b", os.environ["GROQ_API_KEY"]
         label = "Groq · gpt-oss-120b (piano gratuito)"
     else:
-        raise RuntimeError("nessun modello configurato")
+        url, model, key = "https://text.pollinations.ai/openai", "openai", ""
+        label = "Pollinations.ai (gratuito, anonimo)"
+    headers = {"Content-Type": "application/json", "User-Agent": UA["User-Agent"]}
+    if key: headers["Authorization"] = "Bearer " + key
     body = json.dumps({"model": model, "temperature": 0.2, "max_tokens": 2500,
                        "messages": [{"role": "user", "content": prompt}]}).encode()
-    req = urllib.request.Request(url, data=body, headers={"Authorization": "Bearer " + key,
-                                 "Content-Type": "application/json", "User-Agent": UA["User-Agent"]})
+    req = urllib.request.Request(url, data=body, headers=headers)
     with urllib.request.urlopen(req, timeout=90) as r:
         raw = r.read().decode("utf-8", "replace")
     try:
         txt = json.loads(raw)["choices"][0]["message"]["content"]
     except Exception:
-        print("risposta modello non valida:", raw[:300].replace(key, "***"), file=sys.stderr)
+        print("risposta modello non valida:", (raw[:300].replace(key, "***") if key else raw[:300]), file=sys.stderr)
         raise
     return txt, label
 

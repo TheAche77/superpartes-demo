@@ -13,7 +13,6 @@ permissions:
   contents: write
   pages: write
   id-token: write
-  models: read
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -31,9 +30,8 @@ jobs:
       - run: pip install --quiet pillow
       - name: Immagini e font (solo se mancanti)
         run: python scripts/assets.py
-      - name: Notizie, cambi BCE, sintesi (modello gratuito GitHub Models)
+      - name: Notizie, cambi BCE, sintesi (modello gratuito, senza chiavi)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE_SUMMARY: ${{ github.event.inputs.force_summary }}
         run: python scripts/update.py
       - name: Salva dati nel branch
