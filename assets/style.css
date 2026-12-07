@@ -335,3 +335,29 @@ main p,main li{max-width:68ch}
 @media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
 .figure img{height:auto;aspect-ratio:3/2;border-radius:0}
 .figure figcaption{font-size:.8125rem}
+/* ===== Leggibilità over 60 (07/12 03:4x) ===== */
+html{font-size:112.5%}
+body{font-size:1.06rem;line-height:1.6;color:#141414;background:#fbfaf6}
+p,li,dd,td{color:#141414}
+.muted,.src,.meta,.updated,.disclaimer,figcaption,.hs,.hsrc,.note{color:#3a3a36!important;font-size:max(.9rem,16px)!important;font-weight:400}
+.hero p[style*="font-size:.72rem"],.hero p[style*="font-size:.72rem"] a{font-size:16px!important;opacity:1!important}
+.btn,.tabs button,.nav a,.lang,.menu-btn,details.facts summary{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.nav a{display:flex}
+.news article a{font-size:1.1rem;line-height:1.4}
+.news .dsc{margin:.35em 0 .3em;font-size:1rem;line-height:1.55;color:#262624}
+.hello{background:#fbfaf6;padding:22px 0 18px;border-bottom:1px solid rgba(0,0,0,.12)}
+.hello .greet{font-family:var(--serif,Georgia,serif);font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.15;margin:0;color:#10231f}
+.hello .today{margin:.2em 0 14px;font-size:1.1rem;color:#141414;text-transform:none}
+.hello-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hbox{background:#fff;border:1px solid rgba(0,0,0,.14);padding:14px 14px 10px;display:flex;flex-direction:column;gap:2px;min-height:150px}
+.hbox .hl{font-size:16px;color:#3a3a36}
+.hbox .hv{font-family:var(--serif,Georgia,serif);font-size:clamp(1.9rem,7vw,2.5rem);line-height:1.1;color:#10231f}
+.hbox .hsrc{margin-top:auto;font-size:15px!important;color:#1A3C34!important;min-height:32px;display:flex;align-items:flex-end}
+.cta-official{background:#10231f;color:#fff;padding:36px 0}
+.cta-official .hl{font-family:var(--serif,Georgia,serif);font-size:1.6rem;margin:0 0 .3em;color:#fff}
+.cta-official p{color:#f1efe6}
+.cta-official .note{color:#d9d6c8!important}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.btn.big{min-height:56px;font-size:1.05rem;padding:12px 20px;background:#fff;color:#10231f;border:2px solid #fff;text-transform:none;letter-spacing:0}
+.btn.big.ghost{background:transparent;color:#fff}
+@media(max-width:420px){.hello-row{grid-template-columns:1fr}.hbox{min-height:0}.cta-row .btn{width:100%}}

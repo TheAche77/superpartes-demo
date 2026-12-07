@@ -59,7 +59,10 @@ def fetch_feed(cat, src, url):
         d = parse_date(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date"))
         if not title or not link.startswith("http"): continue
         if cat == "firenze" and EXCLUDE.search(title): continue
-        out.append({"t": title, "src": src, "cat": cat, "link": link,
+        desc = clean(re.sub(r"<[^>]+>", " ", it.findtext("description") or ""))
+        if desc.lower().startswith(title.lower()[:40]) or len(desc) < 25: desc = ""
+        if len(desc) > 170: desc = desc[:167].rsplit(" ", 1)[0] + "…"
+        out.append({"t": title, "src": src, "cat": cat, "link": link, "d": desc,
                     "time": d.isoformat().replace("+00:00", "Z") if d else None})
         if len(out) >= PER_FEED: break
     return out
@@ -174,6 +177,12 @@ def main():
     if fresh:
         s = sp_filter.filter_summary(s, rejects)
     if s: json.dump(s, open(os.path.join(DATA, "summary.json"), "w"), ensure_ascii=False)
+    try:
+        w = json.loads(get("https://api.open-meteo.com/v1/forecast?latitude=43.7696&longitude=11.2558&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Europe%2FRome&forecast_days=1"))
+        json.dump({"updated": now, "source": "Open-Meteo (open-meteo.com), dati CC BY 4.0", "current": w.get("current"), "daily": w.get("daily")},
+                  open(os.path.join(DATA, "weather.json"), "w"), ensure_ascii=False)
+    except Exception as e:
+        print("meteo non aggiornato:", e, file=sys.stderr)
     sp_filter.write_rejects(DATA, rejects)
     print(f"ok {now} items={len(items)} feeds_ok={sum(1 for s in status if s['ok'])}/{len(status)}")
 

@@ -14,12 +14,26 @@ function rel(iso){if(!iso)return'';var m=Math.round((Date.now()-new Date(iso))/6
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function load(u){return fetch(u+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
 var base=document.body.getAttribute('data-base')||'';
-function refresh(){Promise.all([load(base+'data/news.json'),load(base+'data/summary.json'),load(base+'data/fx.json')]).then(function(r){D.news=r[0]||D.news;D.sum=r[1]||D.sum;D.fx=r[2]||D.fx;render()})}
+function refresh(){Promise.all([load(base+'data/news.json'),load(base+'data/summary.json'),load(base+'data/fx.json'),document.querySelector('[data-meteo]')?load(base+'data/weather.json'):null]).then(function(r){D.news=r[0]||D.news;D.sum=r[1]||D.sum;D.fx=r[2]||D.fx;D.w=r[3]||D.w;render()})}
+var WMO={0:['sereno','clear'],1:['quasi sereno','mostly clear'],2:['poco nuvoloso','partly cloudy'],3:['nuvoloso','cloudy'],45:['nebbia','fog'],48:['nebbia','fog'],51:['pioviggine','drizzle'],53:['pioviggine','drizzle'],55:['pioviggine','drizzle'],61:['pioggia debole','light rain'],63:['pioggia','rain'],65:['pioggia forte','heavy rain'],71:['neve debole','light snow'],73:['neve','snow'],75:['neve forte','heavy snow'],80:['rovesci','showers'],81:['rovesci','showers'],82:['rovesci forti','heavy showers'],95:['temporale','thunderstorm'],96:['temporale','thunderstorm'],99:['temporale','thunderstorm']};
+var guest=(function(){var v=null;try{var q=new URLSearchParams(location.search).get('ospite');if(q!==null){v=q.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' ]/g,'').replace(/\s+/g,' ').trim().slice(0,30);if(v)sessionStorage.setItem('sp_ospite',v);else sessionStorage.removeItem('sp_ospite')}else v=sessionStorage.getItem('sp_ospite')}catch(e){}return v||''})();
+function hello(t){var g=document.querySelector('[data-greet]');if(!g)return;var it=lang==='it';
+  var h=+new Date().toLocaleString('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',hour12:false});
+  var w=h>=5&&h<13?(it?'Buongiorno':'Good morning'):h>=13&&h<18?(it?'Buon pomeriggio':'Good afternoon'):(it?'Buonasera':'Good evening');
+  g.textContent=w+(guest?' '+guest:'');
+  var d=document.querySelector('[data-today]');if(d){var s=new Date().toLocaleDateString(it?'it-IT':'en-GB',{timeZone:'Europe/Rome',weekday:'long',day:'numeric',month:'long',year:'numeric'});d.textContent=(it?'Oggi è ':'Today is ')+s}
+  var m=document.querySelector('[data-meteo]'),ms=document.querySelector('[data-meteo-sub]');
+  if(m&&D.w&&D.w.current){var c=D.w.current,dy=D.w.daily||{},k=WMO[(dy.weather_code||[])[0]]||WMO[c.weather_code]||['',''];m.textContent=Math.round(c.temperature_2m)+' °C';
+    ms.textContent=(it?k[0]:k[1])+(dy.temperature_2m_max?(it?' · min ':' · low ')+Math.round(dy.temperature_2m_min[0])+'°, max '+Math.round(dy.temperature_2m_max[0])+'°':'')}
+  var u=document.querySelector('[data-usd]'),us=document.querySelector('[data-usd-sub]');
+  if(u&&D.fx&&D.fx.rates){u.textContent=D.fx.rates.USD.toLocaleString(it?'it-IT':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:4})+' $';us.textContent=(it?'dollari USA · cambio BCE del ':'US dollars · ECB rate of ')+new Date(D.fx.date+'T12:00:00Z').toLocaleDateString(it?'it-IT':'en-GB',{day:'numeric',month:'long'})}
+}
 function render(){
   var t=T[lang],n=D.news;
   document.querySelectorAll('[data-upd]').forEach(function(el){if(n)el.innerHTML=t.upd+': <b>'+rome(n.updated)+'</b> ('+rel(n.updated)+') · Europe/Rome'});
   var tr=document.querySelector('.ticker .track');
   if(tr&&n){var items=n.items.slice(0,30),h=items.map(function(i){return '<a href="'+esc(i.link)+'" target="_blank" rel="noopener"><b>'+esc(i.src.split(' · ')[0])+' · '+rel(i.time)+'</b>'+esc(i.t)+'</a>'}).join('');tr.innerHTML=h+h;tr.style.setProperty('--dur',Math.max(90,items.length*7)+'s')}
+  hello(t);
   var fx=document.querySelector('.fxbar .wrap');
   if(fx&&D.fx){var r=D.fx.rates;fx.innerHTML='<span>'+t.fxt+' '+esc(D.fx.date)+':</span>'+Object.keys(r).map(function(k){return '<span>EUR/'+k+' <b>'+r[k].toLocaleString(lang==='it'?'it-IT':'en-GB',{maximumFractionDigits:4})+'</b></span>'}).join('')+'<a href="'+D.fx.source_url+'" target="_blank" rel="noopener" style="color:#fff">Fonte: BCE</a>'}
   var tabs=document.querySelector('.tabs');
@@ -29,8 +43,10 @@ function render(){
       tabs.onclick=function(e){var b=e.target.closest('button');if(b){filter=b.dataset.cat;render()}}}
     else{tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.cat===filter))})}}
   var box=document.querySelector('[data-news]');
-  if(box&&n){var lim=+box.getAttribute('data-news')||12,list=n.items.filter(function(i){return filter==='all'||i.cat===filter}).slice(0,lim);
-    box.innerHTML=list.map(function(i){return '<article><a href="'+esc(i.link)+'" target="_blank" rel="noopener">'+esc(i.t)+'</a><div class="meta">'+esc(i.src)+' · '+(i.time?rome(i.time):'s.d.')+' · '+t.cat[i.cat]+'</div></article>'}).join('')}
+  if(box&&n){var lim=+box.getAttribute('data-news')||12,list;
+    if(box.hasAttribute('data-top')){list=[];['mercati','economia','firenze','global','immobiliare'].forEach(function(c){if(list.length<lim){var x=n.items.filter(function(i){return i.cat===c&&i.d})[0];if(x)list.push(x)}})}
+    else list=n.items.filter(function(i){return filter==='all'||i.cat===filter}).slice(0,lim);
+    box.innerHTML=list.map(function(i){return '<article><a href="'+esc(i.link)+'" target="_blank" rel="noopener">'+esc(i.t)+'</a>'+(i.d?'<p class="dsc">'+esc(i.d)+'</p>':'')+'<div class="meta">'+esc(i.src)+' · '+(i.time?rome(i.time):'s.d.')+' · '+t.cat[i.cat]+'</div></article>'}).join('')}
   var s=document.querySelector('[data-sintesi]');
   if(s&&D.sum){s.innerHTML='<ol>'+D.sum.punti.map(function(p){return '<li>'+esc(p.testo.replace(/\s*\[[\d,\s]+\]\s*/g,' ').trim())+'<div class="f">'+p.fonti.map(function(f){return '<a href="'+esc(f.link)+'" target="_blank" rel="noopener">'+esc(f.src)+'</a>'}).join(' · ')+'</div></li>'}).join('')+'</ol><p class="f">'+t.sint+': '+rome(D.sum.generated)+' (Europe/Rome) · '+t.model+': '+esc(D.sum.model)+' · '+D.sum.n_titoli+' titoli analizzati</p>'}
 }
