@@ -5,7 +5,7 @@ loghi Superpartes dal sito pubblico, font Oswald (OFL). Salta i file già presen
 import io, json, os, time, urllib.request
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-UA = {"User-Agent": "SuperpartesDemoBot/1.0 (pitch demo; ache77ops@gmail.com)"}
+UA = {"User-Agent": "superpartes-demo/1.0 (+https://github.com/TheAche77/superpartes-demo)"}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
 cr = json.load(open(f"{ROOT}/img/credits.json"))
 for c in cr:
