@@ -15,8 +15,8 @@ header.site{background:var(--green);color:var(--cream);position:sticky;top:0;z-i
 .nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:.92rem;letter-spacing:.08em}
 .nav a{color:var(--cream);text-decoration:none}.nav a:hover,.nav a[aria-current]{border-bottom:1px solid var(--cream)}
 .lang{background:none;border:1px solid var(--cream);color:var(--cream);border-radius:3px;padding:4px 9px;font:500 .8rem Oswald,sans-serif;cursor:pointer;letter-spacing:.08em}
-.menu-btn{display:none;background:none;border:0;color:var(--cream);font-size:1.6rem;cursor:pointer}
-@media(max-width:860px){.nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--green);flex-direction:column;padding:16px 20px;gap:14px}.nav ul.open{display:flex}.menu-btn{display:block}}
+.menu-btn{display:none;vertical-align:middle;background:none;border:0;color:var(--cream);font-size:1.6rem;cursor:pointer}
+@media(max-width:860px){.menu-btn{display:inline-block!important}.nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--green);flex-direction:column;padding:16px 20px;gap:14px}.nav ul.open{display:flex}.menu-btn{display:block}}
 /* ticker */
 .ticker{background:var(--ink);color:#f3f2ea;display:flex;align-items:stretch;font-size:.9rem;overflow:hidden;border-bottom:1px solid #333}
 .ticker .live{background:var(--live);color:#fff;font:600 .78rem Oswald,sans-serif;letter-spacing:.12em;padding:9px 12px;white-space:nowrap;display:flex;align-items:center;gap:6px;z-index:2}
@@ -25,7 +25,7 @@ header.site{background:var(--green);color:var(--cream);position:sticky;top:0;z-i
 .ticker .track{display:flex;white-space:nowrap;animation:scroll var(--dur,160s) linear infinite;padding-left:12px}
 .ticker:hover .track{animation-play-state:paused}
 .ticker .track a{color:#f3f2ea;text-decoration:none;padding:9px 22px 9px 0}
-.ticker .track a b{color:#c9c6b4;font-weight:600;margin-right:6px;font-size:.78rem;text-transform:uppercase}
+.ticker .track a b{color:#d8d5c4;font-weight:600;margin-right:6px;font-size:.78rem;text-transform:uppercase}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.ticker .track{animation:none;overflow-x:auto}}
 .fxbar{background:#0f2420;color:#d6d4c6;font-size:.8rem;overflow-x:auto;white-space:nowrap}
@@ -70,3 +70,5 @@ footer img{height:30px;width:auto;margin-bottom:12px}
 html[data-lang=it] .en,html[data-lang=en] .it{display:none!important}
 .steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding-left:46px;margin-bottom:16px}.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--cream);display:flex;align-items:center;justify-content:center;font-family:Oswald}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:.78rem;margin:2px;background:#fff}
+
+.hero a{color:#fff}.hero .kicker{color:#e4e1d0}.muted{color:#5c5c57}

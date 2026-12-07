@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: "7,37 * * * *"
   workflow_dispatch:
+    inputs:
+      force_summary:
+        description: "Rigenera subito la sintesi"
+        default: "false"
   push:
     branches: [gh-pages]
 permissions:
@@ -30,6 +34,7 @@ jobs:
       - name: Notizie, cambi BCE, sintesi (modello gratuito GitHub Models)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_SUMMARY: ${{ github.event.inputs.force_summary }}
         run: python scripts/update.py
       - name: Salva dati nel branch
         run: |

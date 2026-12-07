@@ -28,7 +28,7 @@ function render(){
   if(box&&n){var lim=+box.getAttribute('data-news')||12,list=n.items.filter(function(i){return filter==='all'||i.cat===filter}).slice(0,lim);
     box.innerHTML=list.map(function(i){return '<article><a href="'+esc(i.link)+'" target="_blank" rel="noopener">'+esc(i.t)+'</a><div class="meta">'+esc(i.src)+' · '+(i.time?rome(i.time):'s.d.')+' · '+t.cat[i.cat]+'</div></article>'}).join('')}
   var s=document.querySelector('[data-sintesi]');
-  if(s&&D.sum){s.innerHTML='<ol>'+D.sum.punti.map(function(p){return '<li>'+esc(p.testo)+'<div class="f">'+p.fonti.map(function(f){return '<a href="'+esc(f.link)+'" target="_blank" rel="noopener">'+esc(f.src)+'</a>'}).join(' · ')+'</div></li>'}).join('')+'</ol><p class="f">'+t.sint+': '+rome(D.sum.generated)+' (Europe/Rome) · '+t.model+': '+esc(D.sum.model)+' · '+D.sum.n_titoli+' titoli analizzati</p>'}
+  if(s&&D.sum){s.innerHTML='<ol>'+D.sum.punti.map(function(p){return '<li>'+esc(p.testo.replace(/\s*\[[\d,\s]+\]\s*/g,' ').trim())+'<div class="f">'+p.fonti.map(function(f){return '<a href="'+esc(f.link)+'" target="_blank" rel="noopener">'+esc(f.src)+'</a>'}).join(' · ')+'</div></li>'}).join('')+'</ol><p class="f">'+t.sint+': '+rome(D.sum.generated)+' (Europe/Rome) · '+t.model+': '+esc(D.sum.model)+' · '+D.sum.n_titoli+' titoli analizzati</p>'}
 }
 refresh();setInterval(refresh,5*60*1000);setInterval(render,60*1000);
 })();

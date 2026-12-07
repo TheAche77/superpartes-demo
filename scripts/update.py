@@ -139,7 +139,7 @@ def summary(items, force=False):
         for p in data.get("punti", [])[:6]:
             refs = [int(n) for n in p.get("fonti", []) if str(n).isdigit() and 1 <= int(n) <= len(pool)]
             if not refs or not p.get("testo"): continue  # punto senza fonte verificabile: scartato
-            punti.append({"testo": clean(p["testo"]),
+            punti.append({"testo": re.sub(r"\s*\[[\d,\s]+\]\s*", " ", clean(p["testo"])).strip(),
                           "fonti": [{"src": pool[n-1]["src"], "t": pool[n-1]["t"], "link": pool[n-1]["link"]} for n in refs]})
         if len(punti) < 3: raise ValueError("sintesi troppo corta")
         return {"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
@@ -158,7 +158,7 @@ def main():
         json.dump(fx(), open(os.path.join(DATA, "fx.json"), "w"), ensure_ascii=False)
     except Exception as e:
         print("fx non aggiornato:", e, file=sys.stderr)
-    s = summary(items, force="--force-summary" in sys.argv)
+    s = summary(items, force=("--force-summary" in sys.argv or os.environ.get("FORCE_SUMMARY") == "true"))
     if s: json.dump(s, open(os.path.join(DATA, "summary.json"), "w"), ensure_ascii=False)
     print(f"ok {now} items={len(items)} feeds_ok={sum(1 for s in status if s['ok'])}/{len(status)}")
 
