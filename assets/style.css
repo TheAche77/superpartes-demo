@@ -429,3 +429,8 @@ body{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
 .mk-top .mk-p{margin-top:2px}
 .mk-row,.mk-vp{height:50px;flex:0 0 50px}
 .mk-vp{flex:1 1 auto;min-width:0;width:100%}
+/* v2.4: rendering differito delle sezioni sotto la piega (meno lavoro di layout iniziale) */
+main>section:nth-of-type(n+4),footer.site{content-visibility:auto;contain-intrinsic-size:auto 800px}
+.news{display:block}.news article a{overflow-wrap:break-word}
+main>section:nth-of-type(n+2){content-visibility:auto;contain-intrinsic-size:auto 800px}
+.nstrip,.fxbar,.hello,.mkt{contain:layout}
