@@ -79,12 +79,12 @@ function setP(p){bar.classList.toggle('paused',p);pb.textContent=p?'\u25B6\uFE0E
 pb.addEventListener('click',function(){setP(!bar.classList.contains('paused'))});
 bar.addEventListener('touchstart',function(){setP(true)},{passive:true});
 if(rm){pb.hidden=true}
-fetch('data/markets.json?v='+Math.floor(Date.now()/6e4)).then(function(r){return r.ok?r.json():null}).then(function(d){
+(function(go){if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',function(){setTimeout(go,300)})})(function(){fetch('data/markets.json?v='+Math.floor(Date.now()/6e4)).then(function(r){return r.ok?r.json():null}).then(function(d){
  if(!d||!d.items||!d.items.length)return;var L=d.items.slice();for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}
  var h=L.map(function(x){var p=x.change_pct,cls=p==null?'mk-na':p>=0?'mk-up':'mk-dn',pill=p==null?(it()?'var. n.d.':'chg n/a'):(p>=0?'+':'−')+nf(Math.abs(p),2)+'%';
   return '<a class="mk-i" href="'+e(x.source_url)+'" target="_blank" rel="noopener" title="'+e(x.name)+(x.stale?' (dato precedente)':'')+'"><b>'+e(x.name)+'</b><span class="mk-v">'+nf(x.value,2)+'</span><span class="mk-pill '+cls+'">'+pill+'</span>'+spark(x.spark,p==null||p>=0)+'</a>'}).join('');
  tr.innerHTML=rm?h:h+h;tr.style.setProperty('--mkdur',Math.max(40,Math.min(60,L.length*4.5))+'s');
  if(rm)tr.querySelectorAll('a').forEach(function(a,i){});else tr.querySelectorAll('a').forEach(function(a,i){if(i>=L.length){a.setAttribute('tabindex','-1');a.setAttribute('aria-hidden','true')}});
  var u=new Date(d.updated).toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'});
- lab.textContent=(it()?'Dati ritardati · Yahoo Finance · agg. ':'Delayed · Yahoo Finance · upd. ')+u;bar.hidden=false}).catch(function(){});
+ lab.textContent=(it()?'Dati ritardati · Yahoo Finance · agg. ':'Delayed · Yahoo Finance · upd. ')+u;bar.hidden=false}).catch(function(){})});
 })();

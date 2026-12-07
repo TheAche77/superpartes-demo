@@ -416,3 +416,16 @@ body{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
 .mk-lab,.mk-dis{display:block!important;font-size:16px;line-height:1.25;letter-spacing:-.005em;text-align:left}
 .mk-row{display:flex;align-items:center;gap:8px;padding:0 0 0 8px;height:56px;flex:0 0 56px}
 .mk-vp{flex:1 1 auto;min-width:0;height:56px}
+/* v2.3: riserva altezze (CLS 0) e pulsante pausa nella riga etichetta */
+.fxbar{min-height:77px}
+@media(max-width:600px){.fxbar{min-height:136px}}
+.hbox .hs{display:block;min-height:3.2em}
+.mk-top{display:block;height:70px;padding:6px 12px 2px;overflow:hidden}
+.mk-top .mk-p{float:right;margin:0 0 4px 10px}
+.mk-row{padding:0}
+body{padding-bottom:calc(134px + env(safe-area-inset-bottom,0px))}
+.mkt{height:calc(134px + env(safe-area-inset-bottom,0px))}
+.mk-top{height:84px;padding:4px 12px 0}
+.mk-top .mk-p{margin-top:2px}
+.mk-row,.mk-vp{height:50px;flex:0 0 50px}
+.mk-vp{flex:1 1 auto;min-width:0;width:100%}
