@@ -94,7 +94,7 @@ def fx():
             "source": "BCE – tassi di cambio di riferimento dell'euro",
             "source_url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.it.html"}
 
-PROMPT = """Sei un redattore economico. Ti do un elenco numerato di titoli di notizie pubbliche (fonte e ora).
+PROMPT = """Sei un redattore economico. Riporta solo ciò che è scritto nei titoli: non aggiungere tendenze, verbi o valutazioni che il titolo non contiene. Ti do un elenco numerato di titoli di notizie pubbliche (fonte e ora).
 Scrivi in italiano una "Sintesi del giorno" per famiglie e imprenditori con patrimoni importanti interessati a Firenze e all'Italia.
 Regole tassative:
 - Usa SOLO informazioni presenti nei titoli. Non aggiungere numeri, nomi o fatti che non ci sono.
