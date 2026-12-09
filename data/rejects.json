@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-08T14:12:57Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-09T00:56:35Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "Intesa alza corrispettivo cash a 1,550 dell'Opas su Mps se adesioni oltre 90%",
+   "src": "ANSA · Toscana"
+  }
+ ]
 }
