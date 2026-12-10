@@ -37,3 +37,10 @@ footer.site a{transition:color var(--mood-mid) var(--mood-ease)}
   html.mood-js .mood-rv{opacity:1!important;transform:none!important;transition:none!important}
   .nav a:hover{text-shadow:none}
 }
+
+/* 6 · Token dal video (thumbnail Vimeo 1116153840: luce calda di fine giornata, toni terra)
+   --video-ombra #3C322D · --video-terra #583F2F · --video-luce #8A644B · --video-bagliore #C9A27E
+   Superfici e testo restano quelli dell'identità (avorio #F6F1E7, inchiostro #1F1D1A, terracotta #A24A26, oliva #6B6A3A). */
+:root{--video-ombra:#3C322D;--video-terra:#583F2F;--video-luce:#8A644B;--video-bagliore:#C9A27E}
+.hero img,.toscana-card img{filter:sepia(.12) saturate(1.05) brightness(.97)}
+@media print{.hero img,.toscana-card img{filter:none}}
