@@ -1,4 +1,4 @@
-# Superpartes MFO — demo concept (non ufficiale)
+# Superpartes MFO — demo (non ufficiale)
 
 Prototipo statico pubblicato su GitHub Pages: https://theache77.github.io/superpartes-demo/
 
