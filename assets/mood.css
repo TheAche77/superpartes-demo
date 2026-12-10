@@ -1,0 +1,39 @@
+/* Mood dal video hero del sito ufficiale (Vimeo 1116153840): luce calda di fine giornata, ritmo lento e fluido.
+   Solo movimento e stati hover: nessun cambio di contenuti o struttura. */
+:root{--mood-ease:cubic-bezier(.22,.61,.36,1);--mood-slow:1.1s;--mood-mid:.7s;--mood-light:#C9A27E}
+
+/* 1 · Transizioni lente tra pagine (cross-dissolve), browser che supportano le View Transitions */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:mood-out .55s var(--mood-ease) both}
+::view-transition-new(root){animation:mood-in .9s var(--mood-ease) both}
+@keyframes mood-out{to{opacity:0}}
+@keyframes mood-in{from{opacity:0}}
+
+/* 2 · Scorrimento fluido verso le ancore */
+html{scroll-behavior:smooth}
+
+/* 3 · Menu mobile che si apre e si chiude dolcemente */
+@media (max-width:860px){
+  .nav ul{display:flex;opacity:0;visibility:hidden;transform:translateY(-10px);pointer-events:none;
+    transition:opacity var(--mood-mid) var(--mood-ease),transform var(--mood-mid) var(--mood-ease),visibility 0s linear var(--mood-mid)}
+  .nav ul.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity var(--mood-mid) var(--mood-ease),transform var(--mood-mid) var(--mood-ease),visibility 0s}
+}
+
+/* 4 · Comparsa dolce allo scorrimento (solo se JS attivo e movimento consentito) */
+html.mood-js .mood-rv{opacity:0;transform:translateY(14px);transition:opacity var(--mood-slow) var(--mood-ease),transform var(--mood-slow) var(--mood-ease);transition-delay:var(--mood-d,0s)}
+html.mood-js .mood-rv.mood-in{opacity:1;transform:none}
+
+/* 5 · Hover come la luce del video: alone caldo e lento */
+.nav a{transition:color var(--mood-mid) var(--mood-ease),border-color var(--mood-mid) var(--mood-ease),text-shadow var(--mood-mid) var(--mood-ease)}
+.nav a:hover{text-shadow:0 0 14px rgba(201,162,126,.55)}
+.btn,.card,a.kpi,.ic-bar,.ic-prow,.cx-tier,.ic-tier{transition:background-color var(--mood-mid) var(--mood-ease),border-color var(--mood-mid) var(--mood-ease),color var(--mood-mid) var(--mood-ease),box-shadow var(--mood-mid) var(--mood-ease)}
+.card:hover,.ic-tier:hover,.cx-tier:hover{box-shadow:0 10px 28px rgba(146,106,78,.16)}
+footer.site a{transition:color var(--mood-mid) var(--mood-ease)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+  .nav ul,.nav ul.open{transition:none!important;transform:none!important}
+  html.mood-js .mood-rv{opacity:1!important;transform:none!important;transition:none!important}
+  .nav a:hover{text-shadow:none}
+}
