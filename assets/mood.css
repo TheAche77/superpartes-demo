@@ -38,9 +38,62 @@ footer.site a{transition:color var(--mood-mid) var(--mood-ease)}
   .nav a:hover{text-shadow:none}
 }
 
-/* 6 · Token dal video (thumbnail Vimeo 1116153840: luce calda di fine giornata, toni terra)
-   --video-ombra #3C322D · --video-terra #583F2F · --video-luce #8A644B · --video-bagliore #C9A27E
-   Superfici e testo restano quelli dell'identità (avorio #F6F1E7, inchiostro #1F1D1A, terracotta #A24A26, oliva #6B6A3A). */
-:root{--video-ombra:#3C322D;--video-terra:#583F2F;--video-luce:#8A644B;--video-bagliore:#C9A27E}
-.hero img,.toscana-card img{filter:sepia(.12) saturate(1.05) brightness(.97)}
-@media print{.hero img,.toscana-card img{filter:none}}
+/* 6 · Palette del video (thumbnail Vimeo 1116153840): terra scura, ombra, bagliore dorato.
+   Testi su fondo scuro: avorio #F6F1E7; accenti, eyebrow e filetti: oro #C9A27E. Le aree di lettura restano avorio. */
+:root{--e-ombra:#3C322D;--e-terra:#583F2F;--e-luce:#8A644B;--e-oro:#C9A27E;--e-av:#F6F1E7;--e-av2:#E9DFCC;
+  --e-grad:linear-gradient(105deg,#3C322D 0%,#4A3A31 55%,#583F2F 100%)}
+
+/* Foto: trattamento caldo, a bassa luce (resta leggibile) */
+img[src*="img/toscana"],.hero-poster{filter:sepia(.34) saturate(1.1) brightness(.88) contrast(1.06)}
+.hero-poster{filter:sepia(.1) saturate(1.05) brightness(.98)}
+@media print{img[src*="img/toscana"],.hero-poster{filter:none}}
+
+/* Testata: terra scura con sfumatura sottile */
+header.site{background:var(--e-grad);color:var(--e-av);border-bottom:1px solid rgba(201,162,126,.45)}
+header.site .nav img,footer.site img{filter:brightness(0) invert(1) sepia(.12)}
+.nav a{color:var(--e-av)}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--e-oro)}
+.nav a:hover{text-shadow:0 0 14px rgba(201,162,126,.7)}
+.lang,.menu-btn{border:1px solid var(--e-av);color:var(--e-av)}
+.lang:hover,.menu-btn:hover,.menu-btn[aria-expanded=true]{background:var(--e-av);color:var(--e-ombra)}
+.nav ul{background:var(--e-ombra)}
+@media (max-width:860px){.nav ul{border-top:1px solid rgba(201,162,126,.5)}}
+header.site :focus-visible{outline-color:var(--e-oro)}
+
+/* Hero: pagine interne = banda terra scura sotto la foto */
+.hero,.hero:has([data-greet]){background:var(--e-grad);color:var(--e-av)}
+.hero h1,.hero .greet,.hero .osw,.hero p.lead{color:var(--e-av)}
+.hero .kicker{color:var(--e-oro)}
+.hero-meta,.hero .wrap>p:last-child{color:var(--e-av2)}
+.hero-meta a,.hero .ph-cred a,.hero a:not(.btn){color:var(--e-oro)}
+.hero .btn.ghost{color:var(--e-av);border-color:var(--e-av);background:transparent}
+.hero .btn.ghost:hover{background:var(--e-av);color:var(--e-ombra)}
+.hero :focus-visible{outline-color:var(--e-oro)}
+
+/* Hero della home: sfondo a tutta larghezza (poster / video) con testo avorio */
+.hero.hero-video{position:relative;display:flex;align-items:flex-end;overflow:hidden;min-height:min(86svh,780px);background:var(--e-ombra)}
+.hero-media{position:absolute;inset:0}
+.hero-media picture{position:absolute;inset:0;display:block}
+.hero.hero-video .hero-media img.hero-poster{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover;object-position:50% 40%}
+.hero-media video,.hero-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 1.6s var(--mood-ease);object-fit:cover}
+.hero-media iframe{inset:50% auto auto 50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);pointer-events:none}
+.hero-media.is-playing[data-kind="file"] video,.hero-media.is-playing[data-kind="vimeo"] iframe{opacity:1}
+.hero-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(60,50,45,.55) 0%,rgba(60,50,45,.5) 30%,rgba(60,50,45,.82) 72%,rgba(60,50,45,.94) 100%)}
+.hero.hero-video .wrap{position:relative;z-index:1;padding-top:140px;padding-bottom:var(--s-5)}
+.hero.hero-video h1,.hero.hero-video .greet,.hero.hero-video .osw,.hero.hero-video p.lead{color:var(--e-av);text-shadow:0 1px 18px rgba(36,28,24,.55)}
+.hero.hero-video .kicker{color:var(--e-oro)}
+.hero-pause{position:absolute;right:20px;bottom:10px;min-height:44px;padding:8px 16px;border:1px solid var(--e-oro);border-radius:2px;background:rgba(60,50,45,.7);color:var(--e-av);font:700 1rem/1 var(--sans);cursor:pointer}
+.hero-pause:hover{background:var(--e-av);color:var(--e-ombra)}
+.hero-pause[hidden]{display:none}
+@media (max-width:860px){.hero.hero-video{min-height:0}.hero.hero-video .wrap{padding-top:96px}.hero-pause{position:static;margin-top:var(--s-3)}}
+
+/* Piè di pagina: terra scura */
+footer.site{background:linear-gradient(180deg,#3C322D 0%,#2F2723 100%);color:var(--e-av);border-top:1px solid rgba(201,162,126,.5)}
+footer.site p,footer.site li,footer.site td{color:var(--e-av)}
+footer.site a{color:var(--e-av);text-decoration-color:rgba(201,162,126,.7)}
+footer.site a:hover{text-decoration-color:var(--e-oro);color:var(--e-oro)}
+footer.site b,footer.site h3{color:var(--e-oro)}
+footer.site .muted,footer.site p.muted,footer.site [style*="color:#9d9b90"],footer.site [style*="color:#8f8d83"]{color:var(--e-av2)!important}
+footer.site .wrap>p{border-top:1px solid rgba(201,162,126,.35)}
+footer.site :focus-visible{outline-color:var(--e-oro)}
+footer.site .osw,footer.site [style*="color:#e9e6d6"]{color:var(--e-av2)!important}

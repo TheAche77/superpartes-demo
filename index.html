@@ -16,7 +16,12 @@
 <div class="t-vp"><div class="t-track"><span class="t-ph"><span class="it">Caricamento notizie e cambi…</span><span class="en">Loading news and rates…</span></span></div></div>
 </div>
 <main id="main">
-<section class="hero"><img src="img/toscana/val-dorcia-cipressi-800.webp" srcset="img/toscana/val-dorcia-cipressi-800.webp 800w, img/toscana/val-dorcia-cipressi-1600.webp 1600w" sizes="100vw" alt="Colline arate della Val d’Orcia con un gruppo di cipressi sulla sommità, sotto un cielo chiaro" width="1600" height="902" fetchpriority="high" class="">
+<section class="hero hero-video">
+<div class="hero-media" data-hero-media aria-hidden="true">
+<picture><source media="(max-width:860px)" srcset="assets/video/hero-poster-800.svg"><img class="hero-poster" src="assets/video/hero-poster.svg" alt="" width="1280" height="720" fetchpriority="high"></picture>
+<video class="hero-file" muted loop playsinline preload="none" poster="assets/video/hero-poster.svg" tabindex="-1"></video>
+</div>
+<div class="hero-scrim" aria-hidden="true"></div>
 <div class="wrap">
 <span class="kicker">Superpartes · Multi Family Office · Toscana</span>
 <p class="greet" data-greet><span class="it">Buongiorno</span><span class="en">Good morning</span></p>
@@ -25,7 +30,8 @@
 <p class="lead"><span class="it">Un unico referente indipendente per le famiglie che scelgono la Toscana: patrimonio, casa, residenza, investimenti e la cultura del luogo. Una sola conversazione, nella vostra lingua.</span><span class="en">One independent adviser for families who choose Tuscany: wealth, home, residency, investments, and the culture of the place. One conversation, in your language.</span></p>
 <p class="hero-meta"><span data-today></span><span class="hm"><span data-meteo></span> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></span><span class="hm">1 € = <span data-usd></span> · <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.it.html" target="_blank" rel="noopener"><span class="it">Fonte: BCE</span><span class="en">Source: ECB</span></a></span></p>
 <p class="hero-cta"><a class="btn" href="percorso-famiglia.html"><span class="it">Il vostro percorso</span><span class="en">See how a journey unfolds</span> →</a><a class="btn ghost" href="https://www.superpartesmfo.com/contatti/" target="_blank" rel="noopener"><span class="it">Parla con noi</span><span class="en">Arranging a conversation</span></a></p>
-<p class="ph-cred">Foto: Cristina Gottardi, <a href="https://commons.wikimedia.org/wiki/File:Val_d%27orcia_(Unsplash).jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a> · <a href="crediti.html">crediti</a></p>
+<p class="ph-cred"><span class="it">Immagine e video di sfondo: dal sito ufficiale superpartesmfo.com (Vimeo), usati in questa demo</span><span class="en">Background image and video: from the official site superpartesmfo.com (Vimeo), used in this demo</span> · <a href="crediti.html"><span class="it">crediti</span><span class="en">credits</span></a></p>
+<button type="button" class="hero-pause" data-hero-pause hidden aria-pressed="false"><span class="it">Pausa video</span><span class="en">Pause video</span></button>
 </div></section>
 
 <section class="sp-approach"><div class="wrap"><span class="kicker"><span class="it">Il nostro approccio</span><span class="en">Our approach</span></span>
@@ -152,5 +158,5 @@
 <div class="mk-vp"><div class="mk-track"></div></div></div>
 <p class="mk-lab" data-mk-lab>Dati ritardati · Yahoo Finance · Solo informativo, non è consulenza finanziaria</p>
 </div>
-<script src="assets/app.js" defer></script><script src="assets/mood.js" defer></script>
+<script src="assets/app.js" defer></script><script src="assets/mood.js" defer></script><script src="assets/hero.js" defer></script>
 </body></html>
