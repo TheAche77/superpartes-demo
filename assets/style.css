@@ -432,9 +432,9 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 .page-note{max-width:68ch;margin:0 auto 2.5rem;padding-inline:clamp(20px,5vw,40px);font-size:.9rem;line-height:1.7;color:var(--grey)}
 
 /* =====================================================================
-   15 · Nuova identità chiara (Alin, 10/12): avorio caldo, inchiostro,
+   15 · Nuova identità chiara (regia, 10/12): avorio caldo, inchiostro,
    accenti terracotta e oliva solo per filetti ed etichette.
-   Leggibilità (Alin): testo almeno 16px, contrasto WCAG AA o meglio,
+   Leggibilità (regia): testo almeno 16px, contrasto WCAG AA o meglio,
    niente testo grigio chiaro o sottile, serif solo per i titoli (peso 500).
    ===================================================================== */
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-500-latin.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
@@ -642,3 +642,15 @@ svg[aria-label^="Passeggeri mensili"] text{font-size:24px}
 @media(min-width:861px){.hero:has([data-greet]) img,.hero:has([data-greet])>img{height:clamp(150px,24vh,260px);max-height:260px}}
 @media(min-width:861px) and (max-height:820px){.hero:has([data-greet]) img,.hero:has([data-greet])>img{height:clamp(110px,17vh,150px);max-height:150px}}
 @media(max-width:860px){.hero:has([data-greet]) img,.hero:has([data-greet])>img{height:clamp(120px,34vw,170px);max-height:170px}}
+
+/* Barra mercati fissa: il documento scorre in un'area che termina sopra la barra, così nessun contenuto (tabelle dell'archivio comprese) finisce sotto la barra */
+html:has(.mkt:not([hidden])){height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;scroll-padding-bottom:24px}
+html:has(.mkt:not([hidden])) body{padding-bottom:0;min-height:100%}
+/* Pagina Posizionamento e riservatezza: testo almeno 16px */
+.pos-doc{max-width:860px}
+.pos-doc p,.pos-doc li{font-size:1.0625rem;line-height:1.7}
+.pos-doc .pos-lead{font-size:1.2rem;line-height:1.65;margin-top:1rem}
+.pos-doc h2{margin-top:2.2rem}
+.pos-doc h3{margin-top:1.6rem}
+.pos-list{padding-left:1.3em}
+.pos-list li{margin-bottom:.6em}
