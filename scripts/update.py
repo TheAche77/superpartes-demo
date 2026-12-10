@@ -110,14 +110,21 @@ TITOLI:
 """
 
 def llm(prompt):
-    # Se è presente la chiave nella variabile d'ambiente locale si usa il servizio con chiave;
-    # in GitHub Actions si usa il servizio senza chiave. Solo titoli pubblici vengono inviati.
-    if os.environ.get("GROQ_API_KEY"):
-        url, model, key = "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b", os.environ["GROQ_API_KEY"]
-        label = "Sintesi automatica"
-    else:
-        url, model, key = "https://text.pollinations.ai/openai", "openai", ""
-        label = "Sintesi automatica"
+    # B-005: nessun URL di servizio scritto nel codice. Endpoint e modello arrivano solo dalle variabili
+    # d'ambiente LLM_API_URL / LLM_MODEL (endpoint principale, con la chiave letta da GROQ_API_KEY, dai secrets
+    # di GitHub) e LLM_FALLBACK_URL / LLM_FALLBACK_MODEL (endpoint di riserva, senza chiave).
+    # Se nessun endpoint è configurato, la sintesi non viene rigenerata e resta l'ultima versione salvata.
+    # Solo titoli pubblici vengono inviati.
+    key = os.environ.get("GROQ_API_KEY", "").strip()
+    url = os.environ.get("LLM_API_URL", "").strip()
+    model = os.environ.get("LLM_MODEL", "").strip()
+    if not (key and url):
+        key = ""
+        url = os.environ.get("LLM_FALLBACK_URL", "").strip()
+        model = os.environ.get("LLM_FALLBACK_MODEL", "").strip()
+    label = "Sintesi automatica"
+    if not url:
+        raise RuntimeError("endpoint della sintesi non configurato (variabili LLM_API_URL / LLM_FALLBACK_URL)")
     headers = {"Content-Type": "application/json", "User-Agent": UA["User-Agent"]}
     if key: headers["Authorization"] = "Bearer " + key
     body = json.dumps({"model": model, "temperature": 0.2, "max_tokens": 2500,
