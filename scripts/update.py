@@ -10,7 +10,7 @@ import markets
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-UA = {"User-Agent": "SuperpartesDemoBot/1.0 (+https://theache77.github.io/superpartes-demo/come-e-costruito.html)"}
+UA = {"User-Agent": "SuperpartesDemoBot/1.0 (+https://theache77.github.io/superpartes-demo/)"}
 
 FEEDS = [
     # (categoria, fonte, url)
@@ -112,12 +112,19 @@ TITOLI:
 def llm(prompt):
     # Se è presente la chiave nella variabile d'ambiente locale si usa il servizio con chiave;
     # in GitHub Actions si usa il servizio senza chiave. Solo titoli pubblici vengono inviati.
-    if os.environ.get("GROQ_API_KEY"):
-        url, model, key = "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b", os.environ["GROQ_API_KEY"]
-        label = "Sintesi automatica"
-    else:
-        url, model, key = "https://text.pollinations.ai/openai", "openai", ""
-        label = "Sintesi automatica"
+    # B-005: endpoint e modello arrivano solo da variabili d'ambiente / configurazione del workflow,
+    # nessun URL di servizio scritto nel codice. La chiave è letta solo da GROQ_API_KEY (secrets di GitHub).
+    key = os.environ.get("GROQ_API_KEY", "").strip()
+    url = os.environ.get("LLM_API_URL", "").strip()
+    model = os.environ.get("LLM_MODEL", "").strip()
+    if not (key and url):
+        # senza chiave (o senza endpoint principale): servizio di riserva senza chiave
+        key = ""
+        url = os.environ.get("LLM_FALLBACK_URL", "").strip()
+        model = os.environ.get("LLM_FALLBACK_MODEL", "").strip() or "openai"
+    label = "Sintesi automatica"
+    if not url:
+        raise RuntimeError("endpoint della sintesi non configurato (variabili LLM_API_URL / LLM_FALLBACK_URL)")
     headers = {"Content-Type": "application/json", "User-Agent": UA["User-Agent"]}
     if key: headers["Authorization"] = "Bearer " + key
     body = json.dumps({"model": model, "temperature": 0.2, "max_tokens": 2500,
