@@ -13,7 +13,7 @@ h1{font-size:clamp(2.35rem,6.2vw,4.35rem);font-weight:300;line-height:1.06;lette
 h2{font-size:clamp(1.8rem,3.8vw,2.75rem);font-weight:300}
 h3{font-size:1.22rem;font-weight:500;letter-spacing:0;line-height:1.25}
 :focus-visible{outline:2px solid var(--green);outline-offset:4px}
-header.site :focus-visible,.hero :focus-visible,.ticker :focus-visible,.fxbar :focus-visible,section.green :focus-visible,footer.site :focus-visible{outline-color:var(--cream)}
+header.site :focus-visible,.hero :focus-visible,.ticker :focus-visible,.fxbar :focus-visible,section.green :focus-visible,footer.site :focus-visible{outline-color:var(--terra-ink)}
 .wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:20px}
 .skip{position:fixed;left:-9999px;top:12px;z-index:100;background:#fff;color:var(--green);padding:10px 16px;font-weight:600}
 .skip:focus{left:12px}
@@ -430,3 +430,190 @@ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   .hero:has([data-greet]) img{height:64vh;min-height:56vh;max-height:820px;object-position:center 52%}
 }
 .page-note{max-width:68ch;margin:0 auto 2.5rem;padding-inline:clamp(20px,5vw,40px);font-size:.9rem;line-height:1.7;color:var(--grey)}
+
+/* =====================================================================
+   15 · Nuova identità chiara (Alin, 10/12): avorio caldo, inchiostro,
+   accenti terracotta e oliva solo per filetti ed etichette.
+   Leggibilità (Alin): testo almeno 16px, contrasto WCAG AA o meglio,
+   niente testo grigio chiaro o sottile, serif solo per i titoli (peso 500).
+   ===================================================================== */
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-500-latin.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter-var-latin.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+
+:root{
+  --ivory:#F6F1E7;
+  --paper:#FBF8F2;
+  --ink:#1F1D1A;
+  --ink-soft:#4A463F;
+  --terra:#B5562F;        /* solo filetti e dettagli grafici (4,3:1 su avorio) */
+  --terra-ink:#8F4424;    /* etichette e link in terracotta (6,2:1 su avorio) */
+  --olive:#6B6A3A;        /* etichette (5,0:1 su avorio) */
+  --hair:#D8CFBE;
+  --green:var(--terra-ink);  /* gli accenti verdi esistenti diventano terracotta scuro */
+  --green2:#7A3A1E;
+  --cream:var(--ivory);
+  --grey:var(--ink-soft);
+  --serif:"Cormorant Garamond","Iowan Old Style",Palatino,Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+
+html{background:var(--ivory)}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.7}
+
+h1,h2,h3,h4,.osw,.cta-official .hl,.greet{font-family:var(--serif);font-weight:500;letter-spacing:0}
+h1{color:var(--ink)}
+h2{font-size:clamp(1.75rem,1.3rem + 1.6vw,2.5rem);line-height:1.15}
+h3{font-size:clamp(1.3rem,1.15rem + .6vw,1.6rem)}
+
+/* Testata: avorio con filetto */
+header.site{background:var(--ivory);color:var(--ink);box-shadow:none;border-bottom:1px solid var(--hair)}
+.nav a{color:var(--ink);font-family:var(--sans);font-size:1rem}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--terra)}
+.lang,.menu-btn{border:1px solid var(--ink);color:var(--ink);font-family:var(--sans);font-size:1rem}
+.lang:hover,.menu-btn:hover,.menu-btn[aria-expanded=true]{background:var(--ink);color:var(--ivory)}
+.nav ul{background:var(--ivory)}
+.demo-bar{background:var(--ivory);color:var(--ink-soft);border-bottom:1px solid var(--hair);font-size:1rem}
+
+/* Hero: foto grande, testo su avorio sotto la foto (nessun testo sopra la foto) */
+.hero,.hero:has([data-greet]){background:var(--ivory);color:var(--ink)}
+.hero img{height:clamp(260px,52vw,640px);object-position:50% 50%}
+.hero h1,.hero .greet,.hero .osw,.hero p.lead{color:var(--ink)}
+.hero .wrap{padding-top:clamp(2rem,4vw,3.5rem);padding-bottom:clamp(2rem,4vw,3.5rem);border-bottom:1px solid var(--hair)}
+.hero .kicker,.sintesi .kicker,section.green .kicker{color:var(--olive)}
+.hero .wrap>p:last-child{font-size:1rem!important;color:var(--ink-soft)}
+.hero-meta{color:var(--ink-soft)}
+
+/* Etichette piccole: oliva, mai sotto 16px, peso medio */
+.kicker{color:var(--olive);font-family:var(--sans);font-weight:600;font-size:1rem;letter-spacing:.14em}
+.kicker[style*="var(--green)"]{color:var(--olive)!important}
+.tag{font-size:1rem}
+
+/* Link e pulsanti */
+a{color:var(--terra-ink)}
+:focus-visible{outline:2px solid var(--terra-ink)}
+.btn{font-family:var(--sans);font-size:1rem;border-radius:2px}
+.btn.dark{background:var(--terra-ink);color:#FFF}
+.btn.dark:hover{background:#7A3A1E}
+.hero .btn{background:var(--terra-ink);color:#FFF}
+.hero .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.hero .btn.ghost:hover{background:var(--ink);color:var(--ivory)}
+
+/* Niente grandi blocchi verdi: fasce numeri, contatto, strisce, piè di pagina */
+section.green{background:var(--ivory);color:var(--ink);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+section.green p,section.green li{color:var(--ink)}
+section.green .kpi,section.green .kpi[style]{color:var(--terra-ink)!important}
+section.green .grid>div{border-top:1px solid var(--terra)}
+section.green a:not(.btn),section.green .f a{color:var(--terra-ink)}
+section.green .btn{background:var(--terra-ink);color:#FFF}
+.cta-official{background:var(--ivory);color:var(--ink);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.cta-official .hl{color:var(--ink)}
+.cta-official p{color:var(--ink)}
+.cta-official .btn{background:var(--terra-ink);color:#FFF}
+.cta-official .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.cta-official .note{color:var(--ink-soft)!important}
+.tstrip,.mkt{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--hair)}
+.mkt{border-top:1px solid var(--hair)}
+footer.site{background:var(--ivory);color:var(--ink);border-top:1px solid var(--hair);font-size:1rem}
+footer.site p,footer.site li,footer.site td{color:var(--ink)}
+footer.site a{color:var(--ink);text-decoration-color:var(--hair)}
+footer.site a:hover{text-decoration-color:var(--terra)}
+footer.site b,footer.site h3{color:var(--olive)}
+footer.site .muted,footer.site p.muted,footer.site [style*="color:#9d9b90"],footer.site [style*="color:#8f8d83"]{color:var(--ink-soft)!important}
+footer.site .wrap>p{border-top:1px solid var(--hair)}
+[style*="color:#9d9b90"],[style*="color:#8f8d83"]{color:var(--ink-soft)!important}
+
+/* Tabelle: intestazione chiara con filetto terracotta */
+th{background:var(--paper);color:var(--ink);border-bottom:2px solid var(--terra);font-weight:600}
+.kpi{color:var(--terra-ink);font-family:var(--serif);font-weight:500}
+.sintesi{background:var(--paper);border-top:2px solid var(--olive)}
+.card{background:var(--paper)}
+.pill{background:var(--paper);color:var(--ink)}
+.steps li:before{font-family:var(--serif);font-weight:500}
+::selection{background:#EAD9C8;color:var(--ink)}
+
+/* Galleria «Luoghi e paesaggi della Toscana» */
+.toscana-gallery{padding:clamp(3rem,6vw,5.5rem) 0;border-top:1px solid var(--hair)}
+.toscana-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,3vw,2.5rem);margin-top:var(--s-4)}
+.toscana-card{margin:0}
+.toscana-card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.toscana-card figcaption{margin-top:.75rem;padding-top:.6rem;border-top:1px solid var(--terra);display:flex;flex-direction:column;gap:.15rem}
+.toscana-card figcaption b{font-family:var(--serif);font-weight:500;font-size:1.375rem;color:var(--ink)}
+.toscana-card .tc-cred{font-size:1rem;color:var(--ink-soft)}
+.tg-note{margin-top:var(--s-4)}
+@media (max-width:700px){.toscana-grid{grid-template-columns:1fr}}
+
+/* Testo piccolo: minimo 16px ovunque, anche negli stili inline */
+.demo-bar,.ticker,.ticker .live,.ticker .track a b,.fxbar,.card .src,.tag,.muted,.tabs button,.news .meta,.updated,.sintesi .f,.disclaimer,.figure figcaption,table,.pill,.sdu dt,.idata table,details.facts summary,details.facts ul,.t-track,.t-meta,.t-ph,.mk-i,.mk-pill,.mk-lab,.hero-meta,.ph-cred,.qa-src,.qa-acc,.qa-note,.page-note,footer.site,footer.site b,footer.site h3,footer.site .wrap>p,.nav ul,.lang,.btn{font-size:1rem!important}
+[style*="font-size:.7"],[style*="font-size:.8"],[style*="font-size:.9"],[style*="font-size:11px"],[style*="font-size:12px"],[style*="font-size:13px"],[style*="font-size:14px"],[style*="font-size:15px"]{font-size:1rem!important}
+[style*="opacity:.75"]{opacity:1!important}
+
+/* 16 · Navigazione: con 10 voci e testo a 16px la riga non entra sotto i 1320px: menu a tendina fino a 1320px */
+/* menu a tendina a tutte le larghezze: 10 voci a 16px non entrano nella riga */
+  .nav ul{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:2px;max-height:calc(100svh - 68px);margin:0;padding:12px 20px 22px;overflow-y:auto;background:var(--ivory);border-top:1px solid var(--hair);box-shadow:0 18px 30px rgba(31,29,26,.08)}
+.nav ul.open{display:flex}
+.nav ul li{flex:0 0 auto}
+.nav a{display:block;padding:12px 0;border-bottom:1px solid transparent}
+.menu-btn{display:inline-flex}
+.hero a:not(.btn){color:var(--terra-ink)}
+.hero .ph-cred a{color:var(--terra-ink)}
+
+/* 17 · Strisce notizie/mercati su fondo chiaro: testo inchiostro, rialzi/ribassi con contrasto AA */
+.t-ph,.mk-lab,.mk-na{color:var(--ink-soft)}
+.tstrip,.mkt,.t-track,.mk-i{color:var(--ink)}
+.t-p,.mk-p{color:var(--ink)}
+.t-p:focus-visible,.mk-p:focus-visible{outline-color:var(--terra-ink)}
+.mk-up{color:#2F5D34}
+.mk-dn{color:#9A2E22}
+.tstrip{height:44px}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.ghost:hover{background:var(--ink);color:var(--ivory)}
+.t-meta{color:var(--olive)}
+.fxbar{background:var(--paper);color:var(--ink)}
+.fxbar b{color:var(--ink)}
+
+/* =====================================================================
+   18 · Style sheet finale Super Partes v1 (style-sheet-super-partes.md, 10/12):
+   Bodoni Moda per titoli e numeri, Lato per il testo, terracotta #A24A26.
+   ===================================================================== */
+@font-face{font-family:"Bodoni Moda";src:url("fonts/bodoni-moda-normal-400-700-latin.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url("fonts/lato-normal-400-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url("fonts/lato-normal-700-latin.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Lato";src:url("fonts/lato-italic-400-latin.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+:root{
+  --avorio:#F6F1E7;--inchiostro:#1F1D1A;--tenue:#4A463F;--siena:#A24A26;--oliva:#6B6A3A;--filetto:#CBBFA8;
+  --serif:"Bodoni Moda",Georgia,serif;--sans:"Lato",Helvetica,Arial,sans-serif;
+  --ivory:var(--avorio);--ink:var(--inchiostro);--ink-soft:var(--tenue);
+  --terra:var(--siena);--terra-ink:var(--siena);--hair:var(--filetto);--green2:#8A3F20;
+}
+body{font-family:var(--sans)}
+h1,h2,h3,h4,.osw,.cta-official .hl,.greet,.kpi,.toscana-card figcaption b{font-family:var(--serif);font-weight:400}
+.kpi,.kpi small{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.kicker,.tag,footer.site b,footer.site h3{font-family:var(--sans);font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+[style*="color:#e9e6d6"],[style*="color:#E9E6D6"]{color:var(--inchiostro)!important}
+
+/* Panorami molto larghi (Piazza del Campo): tutta la larghezza, proporzioni originali */
+.toscana-card.wide{grid-column:1/-1}
+.toscana-card.wide img{aspect-ratio:auto}
+/* Striscia notizie/mercati: il testo usava --cream (ora = avorio) → testo inchiostro */
+.tstrip .t-n,.tstrip .t-fx,.tstrip .t-fx a,.tstrip .t-dot,.tstrip .t-p,.mkt .mk-i{color:var(--inchiostro)}
+.tstrip,.mkt{border-color:var(--filetto)}
+.hero h1,.hero .greet{color:var(--inchiostro)}
+.persona .tag{color:#FFFFFF}
+.steps li:before{color:#FFFFFF}
+.sp-approach{padding:clamp(40px,6vw,80px) 0}
+.sp-appr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:18px}
+.sp-appr-grid>div{border-top:1px solid var(--filetto);padding-top:16px}
+.sp-appr-grid h3{font-size:1.6rem;margin:0 0 8px}
+.sp-appr-grid p{margin:0;font-size:17px;color:var(--inchiostro)}
+@media(max-width:860px){.sp-appr-grid{grid-template-columns:1fr}}
+.sp-who{padding:clamp(40px,6vw,80px) 0;border-top:1px solid var(--filetto)}
+.sp-who-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:clamp(24px,4vw,64px);align-items:center}
+.sp-who-fig{border-left:1px solid var(--filetto);padding-left:clamp(16px,2vw,32px)}
+.sp-who-fig b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,5vw,4rem);line-height:1;color:var(--siena);font-variant-numeric:lining-nums}
+.sp-who-fig p{font-size:16px;color:var(--tenue);margin:10px 0 0}
+@media(max-width:860px){.sp-who-grid{grid-template-columns:1fr}.sp-who-fig{border-left:0;border-top:1px solid var(--filetto);padding:16px 0 0}}
+.sp-close{padding:clamp(44px,6vw,84px) 0;text-align:center;border-top:1px solid var(--filetto)}
+.sp-close p{max-width:60ch;margin:0 auto 22px;font-size:18px}
+/* QA 16px: etichette dei mesi nel grafico stagionalità (intelligence) leggibili anche su schermi stretti */
+svg[aria-label^="Passeggeri mensili"] text{font-size:24px}
+.pj-fixed li::before{content:attr(data-n)}
