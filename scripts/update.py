@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Aggiorna data/news.json, data/fx.json e (ogni 2 ore) data/summary.json.
 Solo fonti pubbliche (RSS ufficiali, BCE). Nessuna chiave nel repository:
-la sintesi è scritta automaticamente (Pollinations.ai in Actions, Groq sul box)."""
+la sintesi è scritta automaticamente a partire dai soli titoli."""
 import json, os, re, sys, time, html, urllib.request, email.utils, datetime as dt
 import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -10,7 +10,7 @@ import markets
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
-UA = {"User-Agent": "SuperpartesDemoBot/1.0 (+https://theache77.github.io/superpartes-demo/come-e-costruito.html)"}
+UA = {"User-Agent": "SuperpartesDemoBot/1.0 (+https://theache77.github.io/superpartes-demo/)"}
 
 FEEDS = [
     # (categoria, fonte, url)
@@ -110,14 +110,14 @@ TITOLI:
 """
 
 def llm(prompt):
-    # Sul box: Groq (chiave solo in variabile d'ambiente locale). In GitHub Actions: Pollinations.ai,
-    # nessuna chiave. Solo titoli pubblici vengono inviati.
+    # Se è presente la chiave nella variabile d'ambiente locale si usa il servizio con chiave;
+    # in GitHub Actions si usa il servizio senza chiave. Solo titoli pubblici vengono inviati.
     if os.environ.get("GROQ_API_KEY"):
         url, model, key = "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b", os.environ["GROQ_API_KEY"]
-        label = "Groq · gpt-oss-120b"
+        label = "Sintesi automatica"
     else:
         url, model, key = "https://text.pollinations.ai/openai", "openai", ""
-        label = "Pollinations.ai"
+        label = "Sintesi automatica"
     headers = {"Content-Type": "application/json", "User-Agent": UA["User-Agent"]}
     if key: headers["Authorization"] = "Bearer " + key
     body = json.dumps({"model": model, "temperature": 0.2, "max_tokens": 2500,
