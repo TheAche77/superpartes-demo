@@ -1032,6 +1032,7 @@ body.touring{padding-bottom:260px}
   <div class="wrap">
     <div class="sec-head"><h2><span class="num">09</span>In cifre: numeri, flat tax e retainer</h2></div>
     <p>I numeri chiave del progetto, la cronologia della flat tax per i nuovi residenti e le tre fasce di retainer. La mappa cliccabile per provincia e il grafico per categoria sono nell’esploratore qui sotto. Versione pubblica della stessa vista: <a href="in-cifre.html">Il progetto in cifre</a>.</p>
+    <div class="earth-band">
     <div class="cx-counters">
       <div class="cx-c"><div class="cx-n"><span data-count="760">0</span><span class="sfx">+</span></div><div class="cx-l">risorse mappate in Toscana</div><div class="cx-s">764 nel foglio MAPPA, arrotondate a 760+</div></div>
       <div class="cx-c"><div class="cx-n"><span data-count="90">0</span><span class="sfx">%+</span></div><div class="cx-l">risorse verificate</div><div class="cx-s">690 su 764, pari al 90,3%</div></div>
@@ -1048,6 +1049,7 @@ body.touring{padding-bottom:260px}
   <div class="cx-tl-card"><h3>Nuovo Testo unico</h3><p class="cx-tl-a">300.000 €</p><p class="cx-tl-s">invariata; più 50.000 € per familiare</p><p class="cx-tl-x">Dal 01/01/2027 gli stessi importi proseguono nell’art. 246 del D.Lgs. 117/2026, che sostituisce il riferimento all’art. 24-bis TUIR. Il regime non scade il 31/12/2026.</p></div></li></ol>
     <p class="cx-src">Fonti: pagina «Arrivare in Toscana» del sito (regime fiscale per nuovi residenti); Agenzia delle Entrate – Neo residenti; Gazzetta Ufficiale n. 152 del 3/7/2026 (D.Lgs. 117/2026). Da verificare con un consulente qualificato.</p>
 
+    </div>
     <h3 class="cx-sub">Il retainer annuale: tre fasce di complessità</h3>
     <p>Un retainer annuale per famiglia, in tre fasce secondo la complessità, più moduli a progetto a preventivo.</p>
     <div class="cx-seg" role="group" aria-label="Modalità di confronto">
@@ -1572,7 +1574,7 @@ function drawMap(){
   const counts={}; Object.keys(m.prov).forEach(k=>counts[k]=rows.filter(r=>r.prov===k).length);
   const max=Math.max(1,...Object.values(counts));
   const dark=document.documentElement.getAttribute('data-theme')==='dark';
-  const lo=dark?'#2E2A26':'#EFE7D8', hi=dark?'#E39A78':'#7E3519';
+  const lo=dark?'#2E2A26':'#EFE7D8', hi=dark?'#C9A27E':'#3C322D';
   if(!mapBuilt){
     el.innerHTML=`<svg viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="Mappa della Toscana per provincia">${Object.entries(m.prov).map(([k,p])=>`<path d="${p.d}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(p.name)}"><title>${esc(p.name)}</title></path>`).join('')}${Object.entries(m.prov).map(([k,p])=>`<text x="${p.cx}" y="${p.cy+(k==='PT'?-16:k==='PO'?22:0)}" text-anchor="middle">${k} · <tspan data-c="${k}"></tspan></text>`).join('')}</svg><p class="small muted">Colore più intenso = più risorse. Clicchi una provincia per filtrare. Risorse regionali, fuori Toscana e Roma sono nell'elenco sotto la mappa.</p>`;
     const svg=$('svg',el);
@@ -1653,7 +1655,7 @@ function renderGlobal(){
 }
 
 setTheme(saved);
-const DONUT_COLORS_L=['#A24A26','#1F1D1A','#C9704A','#4A463F','#7E3519','#D9967A','#6E5A48','#E8B49C','#8C8475','#5A3018','#3A2A22','#C9A088'];
+const DONUT_COLORS_L=['#3C322D','#8A644B','#C9A27E','#583F2F','#A24A26','#E3CFB3','#6E5A48','#B58A5F','#8C8475','#2B241F','#D6B78E','#7A5A3F'];
 renderExplorer();
 
 /* ---------- badges shimmer + confetti first open of completed section ---------- */
@@ -1667,7 +1669,7 @@ function confetti(anchor){
   const cv=$('#confetti'); const ctx=cv.getContext('2d');
   cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; ctx.scale(devicePixelRatio,devicePixelRatio);
   const r=anchor.getBoundingClientRect(); const ox=r.left+r.width/2, oy=r.top+r.height/2;
-  const cols=['#9C4724','#6B6A3A','#C9A45C','#1F1D1A'];
+  const cols=['#583F2F','#8A644B','#C9A27E','#3C322D'];
   const P=Array.from({length:46},()=>{ const a=-Math.PI/2+(Math.random()-.5)*1.6, sp=4+Math.random()*6; return {x:ox,y:oy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,w:5+Math.random()*5,h:3+Math.random()*4,rot:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)],life:1}; });
   const t0=performance.now();
   function frame(t){
