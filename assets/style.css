@@ -643,9 +643,10 @@ svg[aria-label^="Passeggeri mensili"] text{font-size:24px}
 @media(min-width:861px) and (max-height:820px){.hero:has([data-greet]) img,.hero:has([data-greet])>img{height:clamp(110px,17vh,150px);max-height:150px}}
 @media(max-width:860px){.hero:has([data-greet]) img,.hero:has([data-greet])>img{height:clamp(120px,34vw,170px);max-height:170px}}
 
-/* Barra mercati fissa: il documento scorre in un'area che termina sopra la barra, così nessun contenuto (tabelle dell'archivio comprese) finisce sotto la barra */
-html:has(.mkt:not([hidden])){height:calc(100dvh - 64px - env(safe-area-inset-bottom,0px));overflow-y:auto;scroll-padding-bottom:24px}
-html:has(.mkt:not([hidden])) body{padding-bottom:0;min-height:100%}
+:root{--mkt-h:64px}
+/* Barra mercati fissa in basso: spazio sotto il contenuto pari all'altezza della barra + 16px (+ area sicura su mobile) */
+body:has(.mkt:not([hidden])){padding-bottom:calc(var(--mkt-h) + 16px + env(safe-area-inset-bottom,0px))}
+html:has(.mkt:not([hidden])){scroll-padding-bottom:calc(var(--mkt-h) + 16px + env(safe-area-inset-bottom,0px))}
 /* Pagina Posizionamento e riservatezza: testo almeno 16px */
 .pos-doc{max-width:860px}
 .pos-doc p,.pos-doc li{font-size:1.0625rem;line-height:1.7}
@@ -654,3 +655,4 @@ html:has(.mkt:not([hidden])) body{padding-bottom:0;min-height:100%}
 .pos-doc h3{margin-top:1.6rem}
 .pos-list{padding-left:1.3em}
 .pos-list li{margin-bottom:.6em}
+.worknote{font-size:1rem;font-style:italic;color:#4A4842;margin-top:.4rem}
