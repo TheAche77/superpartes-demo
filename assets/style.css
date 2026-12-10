@@ -624,3 +624,21 @@ svg[aria-label^="Passeggeri mensili"] text{font-size:24px}
 .hero:has([data-greet]) img,.hero img{height:clamp(200px,40vw,440px);min-height:0;max-height:440px}
 @media(min-width:861px) and (max-height:1000px){.hero:has([data-greet]) img,.hero img{height:clamp(180px,32vh,300px);max-height:300px}}
 @media(max-width:860px){.hero:has([data-greet]) img,.hero img{height:clamp(180px,56vw,260px);max-height:260px}}
+/* Pagine in inglese (Executive summary EN v2.1, FAQ EN): testo sempre almeno 16px */
+.doc-en{font-size:1.0625rem;line-height:1.7}
+.doc-en p,.doc-en li,.doc-en a{font-size:1.0625rem}
+.doc-en h1{font-size:clamp(2.1rem,5vw,3.4rem);margin-bottom:.4em}
+.doc-en h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:1.6em;padding-top:.6em;border-top:1px solid var(--hair)}
+.doc-en h3{font-size:1.3rem;margin-top:1.4em}
+.doc-en li{margin-bottom:.35em}
+.doc-en a{overflow-wrap:anywhere}
+.doc-en .doc-nav{margin:0 0 1.2em}
+/* Prima schermata home: il testo introduttivo (lead) resta interamente sopra la barra mercati fissa */
+.hero:has([data-greet]) .wrap{padding-top:clamp(1.1rem,2.2vw,2rem);padding-bottom:1.25rem}
+.hero:has([data-greet]) .kicker{margin-bottom:.5rem}
+.hero:has([data-greet]) .greet{margin-bottom:.15em}
+.hero:has([data-greet]) h1{margin-bottom:.28em}
+.hero:has([data-greet]) p.osw{margin-bottom:8px}
+@media(min-width:861px){.hero:has([data-greet]) img,.hero:has([data-greet])>img{height:clamp(150px,24vh,260px);max-height:260px}}
+@media(min-width:861px) and (max-height:820px){.hero:has([data-greet]) img,.hero:has([data-greet])>img{height:clamp(110px,17vh,150px);max-height:150px}}
+@media(max-width:860px){.hero:has([data-greet]) img,.hero:has([data-greet])>img{height:clamp(120px,34vw,170px);max-height:170px}}
