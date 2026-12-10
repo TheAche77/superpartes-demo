@@ -1,11 +1,14 @@
-/* Hero della home: priorità 1) assets/video/hero.mp4 se esiste, 2) incorporamento Vimeo di sfondo se parte davvero,
-   3) altrimenti resta il poster. Mai su schermi stretti o con "riduci movimento". */
+/* Hero della home. L'attributo data-hero-video su [data-hero-media] decide la sorgente:
+   "poster" (predefinito) = solo il fermo immagine; "file" = assets/video/hero.mp4; "vimeo" = incorporamento Vimeo di sfondo,
+   che resta visibile solo se parte davvero (il test del 10/12 ha dato 401: richiede la sfida Cloudflare e non è ammesso fuori dal suo dominio).
+   Mai su schermi stretti o con "riduci movimento". */
 (function(){
   var box=document.querySelector('[data-hero-media]');if(!box)return;
   var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrow=window.matchMedia&&matchMedia('(max-width: 860px)').matches;
   var sd=navigator.connection&&navigator.connection.saveData;
   if(RM||narrow||sd)return;
+  var mode=box.getAttribute('data-hero-video')||'poster';if(mode!=='file'&&mode!=='vimeo')return;
   var vid=box.querySelector('video'),btn=document.querySelector('[data-hero-pause]'),state='off',frame=null;
   function playing(kind){
     box.classList.add('is-playing');box.setAttribute('data-kind',kind);
@@ -32,12 +35,9 @@
     setTimeout(function(){if(!done){try{f.remove()}catch(e){}frame=null;box.setAttribute('data-kind','poster')}},7000);
   }
   function start(){
-    if(!vid){startVimeo();return;}
-    fetch('assets/video/hero.mp4',{method:'HEAD',cache:'no-store'}).then(function(r){
-      if(!r.ok)throw 0;
-      vid.src='assets/video/hero.mp4';vid.load();
-      var p=vid.play();if(p&&p.then)p.then(function(){playing('file')}).catch(function(){startVimeo()});
-    }).catch(startVimeo);
+    if(mode==='vimeo'||!vid){startVimeo();return;}
+    vid.src='assets/video/hero.mp4';vid.load();
+    var p=vid.play();if(p&&p.then)p.then(function(){playing('file')}).catch(function(){});
   }
   if(btn)btn.addEventListener('click',function(){
     var pause=btn.getAttribute('aria-pressed')!=='true';
