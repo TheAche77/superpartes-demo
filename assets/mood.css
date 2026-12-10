@@ -165,3 +165,21 @@ body>footer a{color:var(--e-oro)}
 .cx-panel{border-left-color:#8A644B}
 .bar>i{background:#583F2F}
 html[data-theme="dark"] .bar>i{background:#C9A27E}
+
+/* 8. bisogni-expat.html: stessa palette terra del resto del sito (fascia scura, grafici in bruni e oro, contrasti AA) */
+.bx-band{background:var(--e-grad);color:var(--e-av)}
+.bx-band .kicker{color:#E3C4A3}
+.bx-band h1,.bx-n{color:var(--e-av)}
+.bx-lead,.bx-l{color:var(--e-av2)}
+.bx-c{border-top-color:rgba(201,162,126,.6)}
+.bx-n{color:#E3C4A3}
+.bx-band :focus-visible{outline-color:var(--e-oro)}
+.bx-chip{border-color:var(--e-terra);color:var(--e-terra)}
+.bx-chip[aria-pressed="true"],.bx-more{background:var(--e-terra);border-color:var(--e-terra);color:var(--e-av)}
+.bx-leg button[aria-pressed="true"]{border-color:var(--e-terra)}
+.bx-step{border-top-color:var(--e-terra)}
+.bx-step .c{color:var(--e-terra)}
+.bx-card{border-left-color:var(--e-terra)}
+.bx-b.v{background:#ECE6CF;border-color:#9C9560}
+.bx-b.h{background:#F1E1C3;border-color:#C9A27E}
+.bx-sec h2{color:var(--e-ombra)}
