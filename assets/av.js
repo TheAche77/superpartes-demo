@@ -181,16 +181,16 @@ const TL=[
    ['Audit del Drive del progetto (B-001) e one-pager sull’impresa (B-002).','Project Drive audit (B-001) and one-pager on the business (B-002).'],
    ['Avviate la versione sobria della demo (B-004) e la pulizia dei riferimenti (B-005), su branch separati.','Started the sober demo version (B-004) and the reference cleanup (B-005), on separate branches.']]},
  {d:'10/12/2026',de:'10/12/2026',st:'rev',t:['Metodo, mappa, pacchetto','Method, map, package'],items:[
-   ['Ricevuti gli appunti di Luciano sull’ultima conversazione: sono la base del lavoro sulle famiglie internazionali.','Received the notes from the latest conversation with Luciano, the basis of the work on international families.'],
+   ['Ricevuti gli appunti del referente sull’ultima conversazione: sono la base del lavoro sulle famiglie internazionali.','Received the notes from the latest conversation with the client contact, the basis of the work on international families.'],
    ['Piano per la Toscana (B-008) e pacchetto di strategia del family office (B-012).','Tuscany plan (B-008) and family-office strategy package (B-012).'],
-   ['Metodo per identificare le famiglie internazionali (B-046) e mappa unica delle risorse in Toscana, 501 risorse (B-047/B-048), aggiornata poi a 587.','Method for identifying international families (B-046) and single map of resources in Tuscany, 501 resources (B-047/B-048), later updated to 587.'],
+   ['Metodo per identificare le famiglie internazionali (B-046) e mappa unica delle risorse in Toscana (B-047/B-048), poi ampliata a oltre 580 risorse.','Method for identifying international families (B-046) and single map of resources in Tuscany (B-047/B-048), later expanded to more than 580 resources.'],
    ['Base di conoscenza (B-049) e verifiche sui dati: numeri del piano, permessi di soggiorno, regime neo-residenti, studi legali (B-041, B-025, B-026, B-042, B-018).','Knowledge base (B-049) and data checks: plan figures, residence permits, new-resident tax regime, law firms (B-041, B-025, B-026, B-042, B-018).'],
    ['Caso esempio: dossier di una famiglia immaginaria in italiano e inglese (B-044) e pagina «Percorso di esempio» sulla demo (B-045).','Example case: dossier of a fictional family in Italian and English (B-044) and “Example journey” page on the demo (B-045).'],
-   ['Pacchetto per Luciano: Executive Brief e indice degli allegati (B-050), poi Executive Brief v3.','Package for Luciano: Executive Brief and attachments index (B-050), then Executive Brief v3.'],
+   ['Pacchetto per l’incontro: Executive Brief e indice degli allegati (B-050), poi Executive Brief v3.','Package for the meeting: Executive Brief and attachments index (B-050), then Executive Brief v3.'],
    ['Sito demo: pagine «Archivio progetto», «Avanzamento lavori» e «Ricerche in sintesi» (B-055).','Demo site: “Project archive”, “Work progress” and “Research at a glance” pages (B-055).']]},
  {d:'11/12/2026',de:'11/12/2026',st:'prog',t:['Consegna e incontro','Delivery and meeting'],items:[
-   ['Consegna del pacchetto per Luciano, ore 17:00 (invio a cura di Alin).','Delivery of the package for Luciano, 17:00 (sent by Alin).'],
-   ['Incontro con Luciano, ore 19:00.','Meeting with Luciano, 19:00.']]}
+   ['Consegna del pacchetto per l’incontro, ore 17:00.','Delivery of the meeting package, 17:00.'],
+   ['Incontro con il referente, ore 19:00.','Meeting with the client contact, 19:00.']]}
 ];
 const STL={done:['fatto','done'],rev:['in revisione','under review'],prog:['in programma','planned']};
 const track=$('#tlTrack'), det=$('#tlDetail');
@@ -211,10 +211,10 @@ renderTL();
 /* ---------- aree ---------- */
 const AREAS=[
  {st:'rev',n:['Metodo e mercato','Method and market'],lvl:66,now:['Metodo per identificare le famiglie internazionali (B-046) e piano per la Toscana (B-008): consegnati, in revisione.','Method for identifying international families (B-046) and Tuscany plan (B-008): delivered, under review.'],done:[['Metodo B-046 con livelli, canali e piano di 90 giorni.','Method B-046 with levels, channels and 90-day plan.'],['Piano per la Toscana (B-008).','Tuscany plan (B-008).']],next:[['Validare i profili con le interviste previste.','Validate the profiles with the planned interviews.']]},
- {st:'rev',n:['Mappa risorse','Resources map'],lvl:66,now:['Mappa unica MAPPA_RISORSE_EXPAT_TOSCANA: 587 risorse in 12 categorie, 539 verificate.','Single MAPPA_RISORSE_EXPAT_TOSCANA map: 587 resources in 12 categories, 539 verified.'],done:[['587 risorse raccolte, 539 verificate su fonte pubblica.','587 resources collected, 539 verified on a public source.']],next:[['Completare le 48 risorse segnate «non verificato».','Complete the 44 resources marked “unverified”.']]},
+ {st:'rev',n:['Mappa risorse','Resources map'],lvl:66,now:['Mappa unica MAPPA_RISORSE_EXPAT_TOSCANA: oltre 580 risorse in 12 categorie, oltre il 90% verificate.','Single MAPPA_RISORSE_EXPAT_TOSCANA map: more than 580 resources in 12 categories, over 90% verified.'],done:[['587 risorse raccolte, 539 verificate su fonte pubblica.','587 resources collected, 539 verified on a public source.']],next:[['Completare le 48 risorse segnate «non verificato».','Complete the 44 resources marked “unverified”.']]},
  {st:'rev',n:['Ricerche e verifiche','Research and checks'],lvl:66,now:['Verifiche su numeri, permessi di soggiorno, regime neo-residenti e studi legali; base di conoscenza (B-049).','Checks on figures, residence permits, new-resident tax regime and law firms; knowledge base (B-049).'],done:[['Fact-check dei numeri su fonti primarie.','Fact-check of figures on primary sources.']],next:[['Completare i dati segnati «non verificato».','Complete the data marked “unverified”.']]},
  {st:'rev',n:['Caso esempio','Example case'],lvl:66,now:['Dossier di una famiglia immaginaria (IT/EN) e pagina «Percorso di esempio» sulla demo.','Dossier of a fictional family (IT/EN) and “Example journey” page on the demo.'],done:[['Dossier IT/EN (B-044) e pagina sulla demo (B-045).','IT/EN dossier (B-044) and demo page (B-045).']],next:[]},
- {st:'rev',n:['Pacchetto Luciano','Luciano package'],lvl:66,now:['Executive Brief v3, indice degli allegati e presentazione dell’11/12: in revisione. Nessun invio.','Executive Brief v3, attachments index and 11/12 presentation: under review. Nothing sent.'],done:[['Executive Brief (B-050) e versioni successive fino alla v3.','Executive Brief (B-050) and later versions up to v3.']],next:[['Consegna prevista l’11/12/2026 alle 17:00 (invio a cura di Alin).','Delivery planned for 11/12/2026 at 17:00 (sent by Alin).']]},
+ {st:'rev',n:['Pacchetto per l’incontro','Meeting package'],lvl:66,now:['Executive Brief v3, indice degli allegati e presentazione dell’11/12: in revisione. Nessun invio.','Executive Brief v3, attachments index and 11/12 presentation: under review. Nothing sent.'],done:[['Executive Brief (B-050) e versioni successive fino alla v3.','Executive Brief (B-050) and later versions up to v3.']],next:[['Consegna prevista l’11/12/2026 alle 17:00.','Delivery planned for 11/12/2026 at 17:00.']]},
  {st:'corso',n:['Operativo','Operations'],lvl:33,now:['Kit operativo con i partner prioritari dalla mappa: in preparazione.','Operations kit with the priority partners from the map: in preparation.'],done:[],next:[['Kit operativo con i partner prioritari (solo bozze di contatto, nessun invio).','Operations kit with the priority partners (contact drafts only, nothing sent).']]},
  {st:'corso',n:['Sito','Site'],lvl:33,now:['Archivio progetto, avanzamento, ricerche in sintesi e cruscotto sulla demo; nuova identità visiva chiara; foto della Toscana.','Project archive, progress, research at a glance and dashboard on the demo; new light visual identity; Tuscany photos.'],done:[['Pagine interne pubblicate sulla demo (gh-pages).','Internal pages published on the demo (gh-pages).']],next:[['Allineare queste pagine al foglio di regia del progetto.','Align these pages with the project’s steering sheet.']]}
 ];
@@ -234,12 +234,12 @@ $$('.av-filters button').forEach(b=>b.addEventListener('click',()=>{
 
 /* ---------- prossimi passi ---------- */
 const NEXT=[
- ['Seconda versione del brief per Luciano con i numeri ricontrollati: ora Executive Brief v3.','Second version of the brief for Luciano with rechecked figures: now Executive Brief v3.'],
+ ['Seconda versione del brief per l’incontro con i numeri ricontrollati: ora Executive Brief v3.','Second version of the brief for the meeting with rechecked figures: now Executive Brief v3.'],
  ['Kit operativo con i partner prioritari (solo bozze di contatto, nessun invio).','Operations kit with the priority partners (contact drafts only, nothing sent).'],
  ['Allineare queste pagine al foglio di regia del progetto.','Align these pages with the project’s steering sheet.'],
- ['Consegna del pacchetto l’11/12/2026 alle 17:00 e incontro con Luciano alle 19:00.','Package delivery on 11/12/2026 at 17:00 and meeting with Luciano at 19:00.'],
+ ['Consegna del pacchetto l’11/12/2026 alle 17:00 e incontro con il referente alle 19:00.','Package delivery on 11/12/2026 at 17:00 and meeting with the client contact at 19:00.'],
  ['Validare i profili delle famiglie internazionali con le interviste previste; completare i dati segnati «non verificato».','Validate the international-family profiles with the planned interviews; complete the data marked “unverified”.'],
- ['Completare le 48 risorse della mappa segnate «non verificato».','Complete the 48 map resources marked “unverified”.']
+ ['Completare le risorse della mappa segnate «non verificato» (meno del 10%).','Complete the map resources marked “unverified” (less than 10%).']
 ];
 const nl=$('#nextList'); if(nl) nl.innerHTML=NEXT.map(x=>`<li><span>${T(x[0],x[1])}</span></li>`).join('');
 })();
