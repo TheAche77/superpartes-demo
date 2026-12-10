@@ -383,6 +383,14 @@ html body .wafflewrap{flex-wrap:nowrap}
 /* v3b */ @media print{body.print-sum #punto .mtr{padding-top:4pt;padding-bottom:4pt}body.print-sum #punto .meters{gap:5pt}body.print-sum #punto .pt-note{font-size:8pt;line-height:1.3}body.print-sum #punto .kpi{margin:0}}
 
 /* v3c */ @media print{body.print-sum #punto{zoom:.92}}
+
+/* 10/12 08:10 — menu del cruscotto a 390px: scorrimento orizzontale con sfumatura ai bordi (testo 16px) */
+  .topbar .nav{scroll-padding-inline:44px}
+  @media (max-width:760px){.topbar .nav.fade-r{padding-right:40px}}
+  .topbar .nav.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 96px),rgba(0,0,0,.25) calc(100% - 40px),transparent calc(100% - 10px),transparent 100%);mask-image:linear-gradient(to right,#000 calc(100% - 96px),rgba(0,0,0,.25) calc(100% - 40px),transparent calc(100% - 10px),transparent 100%)}
+  .topbar .nav.fade-l{-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 16px,#000 56px);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 16px,#000 56px)}
+  .topbar .nav.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 16px,#000 56px,#000 calc(100% - 96px),rgba(0,0,0,.25) calc(100% - 40px),transparent calc(100% - 10px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 16px,#000 56px,#000 calc(100% - 96px),rgba(0,0,0,.25) calc(100% - 40px),transparent calc(100% - 10px),transparent 100%)}
+
 </style>
 <style id="punto-css">
 /* ===================== B-055 v2 · Punto della situazione ===================== */
@@ -2039,5 +2047,18 @@ if(D&&D.res){
 })();
 </script>
 <script src="assets/mood.js" defer></script>
+<script>
+/* sfumatura del menu quando ci sono altre voci a destra/sinistra */
+(function(){
+  var nav=document.querySelector('.topbar .nav'); if(!nav) return;
+  function f(){ var max=nav.scrollWidth-nav.clientWidth;
+    nav.classList.toggle('fade-l', max>2 && nav.scrollLeft>4);
+    nav.classList.toggle('fade-r', max>2 && nav.scrollLeft<max-4); }
+  nav.addEventListener('scroll',f,{passive:true});
+  window.addEventListener('resize',f);
+  if(window.ResizeObserver) new ResizeObserver(f).observe(nav);
+  f();
+})();
+</script>
 </body>
 </html>
