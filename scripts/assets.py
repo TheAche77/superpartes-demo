@@ -10,6 +10,7 @@ def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA),
 cr = json.load(open(f"{ROOT}/img/credits.json"))
 for c in cr:
     if os.path.exists(f"{ROOT}/img/{c['slug']}-800.webp"): continue
+    os.makedirs(os.path.dirname(f"{ROOT}/img/{c['slug']}-800.webp"), exist_ok=True)
     q = "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=1600&titles=" + urllib.parse.quote(c["title"])
     p = next(iter(json.loads(get(q))["query"]["pages"].values()))
     im = Image.open(io.BytesIO(get(p["imageinfo"][0]["thumburl"]))).convert("RGB")
@@ -35,6 +36,10 @@ FONT_FILES={
     "cormorant-garamond-600-normal-latin.woff2":"https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
     "cormorant-garamond-500-italic-latin.woff2":"https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd5wDD-iNM8A_6pUKz9.woff2",
     "source-sans-3-400-normal-latin.woff2":"https://fonts.gstatic.com/s/sourcesans3/v20/nwpStKy2OAdR1K-IwhWudF-R3w8aZejf5Hc.woff2",
+    "bodoni-moda-normal-400-700-latin.woff2":"https://fonts.gstatic.com/s/bodonimoda/v28/aFTQ7PxzY382XsXX63LUYJSKSKg.woff2",
+    "lato-normal-400-latin.woff2":"https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHjx4wXg.woff2",
+    "lato-normal-700-latin.woff2":"https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVSwiPGQ.woff2",
+    "lato-italic-400-latin.woff2":"https://fonts.gstatic.com/s/lato/v25/S6u8w4BMUTPHjxsAXC-q.woff2",
 }
 for name,url in FONT_FILES.items():
     dest=f"{FONTS}/{name}"
