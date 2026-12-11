@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-10T19:31:24Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-11T09:52:21Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "Monte Argentario vince per l'italia il Best Tourism Villages 2026",
+   "src": "ANSA · Toscana"
+  }
+ ]
 }
