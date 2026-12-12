@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-12T03:13:52Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-12T18:52:51Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "Per i regali di Natale 200-300 euro, ora si scelgono con l'Ia",
+   "src": "ANSA · Economia"
+  }
+ ]
 }
