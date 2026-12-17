@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-17T16:53:20Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-17T21:07:32Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "P.Chigi, obiettivo closing con Arvedi per l'ex Ilva entro luglio",
+   "src": "ANSA · Economia"
+  }
+ ]
 }
