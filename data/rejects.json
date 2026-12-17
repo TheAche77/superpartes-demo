@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-17T03:29:37Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-17T10:28:13Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "Robot in frenata nel 2026 ma la ripresa è in arrivo",
+   "src": "Il Sole 24 Ore · Economia"
+  }
+ ]
 }
