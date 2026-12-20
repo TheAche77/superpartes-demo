@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-20T08:43:16Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-20T15:12:36Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "Italian Sea Group, attesa domani la risposta del Tribunale all'offerta Sanlorenzo",
+   "src": "ANSA · Toscana"
+  }
+ ]
 }
