@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-22T15:46:51Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-22T21:24:49Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "Cdm approva decreto Net-zero per gli investimenti dell'industria green",
+   "src": "ANSA · Economia"
+  }
+ ]
 }
