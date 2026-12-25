@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-25T08:53:55Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-25T16:28:52Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "Vicchio celebra Bianca Bianchi: inaugurato il murale sulla Madre Costituente",
+   "src": "La Nazione · Firenze"
+  }
+ ]
 }
