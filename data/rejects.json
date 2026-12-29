@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-29T02:54:33Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-29T10:45:34Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "Antitrust, multa da 218 milioni a produttori di cavi in rame e Anie-Aice",
+   "src": "ANSA · Economia"
+  }
+ ]
 }
