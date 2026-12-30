@@ -1,5 +1,12 @@
 {
- "generated": "2026-12-30T07:08:36Z",
- "n": 0,
- "scarti": []
+ "generated": "2026-12-30T15:31:16Z",
+ "n": 1,
+ "scarti": [
+  {
+   "tipo": "notizia",
+   "motivo": "duplicato",
+   "t": "De Meo, affermazioni su clienti e team fuori luogo, me ne scuso",
+   "src": "ANSA · Toscana"
+  }
+ ]
 }
